@@ -5,7 +5,7 @@ category: classical
 tagline: Symmetry, arithmetic and equations, abstracted until the same theorem explains all three.
 prerequisites: [logic-sets]
 status: draft
-ai_generated: [pitch, pitch_problems, matsek_materials]
+ai_generated: [pitch, pitch_problems]
 ---
 
 ## Pitch
@@ -177,9 +177,48 @@ learning; do them rather than reading past them.
 - **Weaknesses:** Computation, not proof; nothing on abstract groups beyond
   cyclic ones.
 
+### Twenty problems on free groups, presentations and free products (hosted by MatSek)
+- **Link:** /materials/algebra-intro/free-groups-twenty-problems.html (one page; its four parts are listed under MatSek materials below)
+- **Type:** problems
+- **Difficulty:** 2-4
+- **Free:** yes
+- **Strengths:** Twenty problems in rising difficulty on one page, each with
+  a collapsed hint or answer: reduced words and the universal property of
+  F(X), presentations pinned down by two bounds (von Dyck from below, the
+  relations from above), free products through normal forms and
+  abelianization, then ping-pong on integer matrices. It ends by proving
+  PSL₂(ℤ) ≅ ℤ/2 ∗ ℤ/3 and that the commutator subgroup of that group is
+  free of rank 2 and index 6; the last three problems have full solution
+  sketches.
+- **Weaknesses:** Written as practice for one Algebra 1 homework sheet, so
+  it cites that sheet's Zadaci 1–12 and Hungerford I.9 by number and takes
+  five theorems on trust. Problems 1–17 have hints or answers only, no
+  written solutions. AI-drafted with Claude for a MatSek member, not a
+  script a member has checked line by line.
+
 ## Matsek materials
 
-> _AI-generated TODO recommendations — none of these exist yet. Replace with real MatSek materials as they are produced._
+**[Twenty problems on free groups, presentations and free products](/materials/algebra-intro/free-groups-twenty-problems.html)**
+— a practice sheet MatSek hosts for this topic, in English, as one page
+with typeset formulas and a hint or answer folded under every problem. It
+was AI-drafted with Claude for a member preparing for the Algebra 1
+kolokvij. Four parts:
+
+1. **Words and the universal property** (problems 1–6) — reducing words,
+   counting the homomorphisms F(a, b) → S₃, why the rank of a free group is
+   well defined, which pairs are bases, and a free subgroup of infinite rank
+   inside F(a, b).
+2. **Presentations** (7–13) — ℤ × ℤ, a non-abelian group of order 20, a
+   presentation of the trivial group, a symmetric presentation of Q₈, the
+   infinite dihedral group, ⟨x, y | xyx = yxy⟩ ≅ ⟨a, b | a² = b³⟩, and A₄.
+3. **Free products** (14–17) — Fₘ ∗ Fₙ ≅ Fₘ₊ₙ, the trivial centre,
+   the abelianization of a free product, and where the elements of finite
+   order live.
+4. **Free groups among matrices** (18–20) — a ping-pong proof that two
+   integer matrices generate a free group, the commutator subgroup of
+   ℤ/2 ∗ ℤ/3, and the finale: that group is the modular group PSL₂(ℤ).
+
+> _The session ideas below are an AI-generated draft — none of them exist yet. Replace them with real MatSek materials as they are produced._
 
 - **Rubik's cube as a group** — commutators, why a single corner cannot be
   twisted, the order of the cube group, a solving method derived from the
