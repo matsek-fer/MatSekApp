@@ -5,7 +5,7 @@ category: advanced
 tagline: Turn a polynomial equation into a finite group, and read off which equations can be solved, which numbers can be constructed, and why.
 prerequisites: [algebra-intro, linear-algebra, complex-analysis]
 status: draft
-ai_generated: [pitch, pitch_problems, matsek_materials]
+ai_generated: [pitch, pitch_problems]
 ---
 
 ## Pitch
@@ -199,6 +199,28 @@ theory, and the Langlands programme is an attempt to understand it.
   very large exercise set.
 - **Weaknesses:** As there.
 
+### Chebotarev's density theorem — lecture notes (hosted by MatSek)
+- **Link:** /materials/galois-theory/chebotarev-density-notes.html (one page; its sections are listed under MatSek materials below)
+- **Type:** notes
+- **Difficulty:** 3-4
+- **Free:** yes
+- **Strengths:** Builds every object in the statement from the ground up:
+  algebraic integers, unique factorisation of ideals, how primes split, the
+  Frobenius element, densities, Dedekind zeta and Hecke L-functions, then
+  the proof — the abelian case by Dirichlet's character method, the general
+  case by reduction to cyclic subextensions. x³ − 2 runs through as the
+  example, with a live count of its factorisation patterns over the primes
+  up to 2 000 000 against the predicted 1/6, 1/2, 1/3. Dirichlet's theorem
+  and Frobenius's theorem on factorisation patterns come out as corollaries,
+  which is the "Galois groups by reduction mod p" trick with its
+  frequencies explained.
+- **Weaknesses:** Algebraic number theory more than Galois theory: it
+  starts from the fundamental theorem and finite fields and goes well past
+  this topic. Proofs are folded sketches, and two theorems (Hecke's
+  continuation of L-functions, Artin reciprocity) are quoted without proof.
+  No exercises. AI-drafted with Claude for a MatSek member, not a script a
+  member has checked line by line.
+
 ## Problems
 
 - **Milne** — exercises per chapter, with answers.
@@ -212,7 +234,29 @@ theory, and the Langlands programme is an attempt to understand it.
 
 ## Matsek materials
 
-> _AI-generated TODO recommendations — none of these exist yet. Replace with real MatSek materials as they are produced._
+**[Chebotarev's density theorem](/materials/galois-theory/chebotarev-density-notes.html)**
+— lecture notes MatSek hosts for this topic, in English, as one page with
+typeset formulas, proofs that fold open, and a live demo. They were
+AI-drafted with Claude for a member. The theorem says that in a Galois
+extension of number fields every conjugacy class C of the Galois group G
+is the Frobenius class of a share |C|/|G| of the primes. Four parts:
+
+1. **Algebra** (§1–§4) — rings of integers, unique factorisation of
+   ideals, ramification index and residue degree, decomposition and inertia
+   groups, and the Frobenius element with x³ − 2 and the cyclotomic fields
+   worked out.
+2. **The statement** (§5) — natural and Dirichlet density, the theorem, a
+   live check on x³ − 2, and the corollaries: Dirichlet's theorem on primes
+   in progressions, the density of split primes, Frobenius's theorem on
+   factorisation patterns.
+3. **Analysis** (§6–§7) — the Dedekind zeta function and its pole, ray
+   class groups and Hecke L-functions, Artin reciprocity as the one deep
+   input, and why L(1, χ) ≠ 0.
+4. **The proof** (§8–§9) — the abelian case, the transfer lemma that counts
+   Frobenius elements over the fixed field of ⟨σ⟩, the general case, then
+   history and what lies beyond.
+
+> _The session ideas below are an AI-generated draft — none of them exist yet. Replace them with real MatSek materials as they are produced._
 
 - **Gauss's 17-gon** — the cyclotomic field, Gauss periods by hand, the
   construction drawn. Resolves pitch problem 1; joint with

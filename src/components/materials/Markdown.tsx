@@ -25,8 +25,10 @@ export default function Markdown({
   const components: Components = {
     a: ({ href, children }) => {
       const external = href && /^https?:\/\//.test(href);
-      // A hosted PDF is read, not navigated to; keep the topic page open.
-      const newTab = external || (href && /\.pdf$/i.test(href));
+      // A hosted PDF or notes page is read, not navigated to; keep the topic
+      // page open. A hosted .html page is a document of its own, without the
+      // site's navigation, so in the same tab it would strand the reader.
+      const newTab = external || (href && /\.(?:pdf|html)$/i.test(href));
       return (
         <a
           href={href}

@@ -161,7 +161,7 @@ Status: ☐ not started · ◐ draft · ● reviewed
 - ◐ `combinatorics` — Combinatorics
 - ◐ `probability` — Probability (with measure)
 - ◐ `dynamical-systems` — Dynamical systems & differential equations
-- ◐ `algebra-intro` — Introduction to algebra (groups, rings, fields)
+- ◐ `algebra-intro` — Introduction to algebra (groups, rings, fields) (problem sheet hosted: free groups, presentations, free products)
 - ◐ `logic-sets` — Formal systems, set theory, logic
 - ◐ `topology` — Metric spaces & topology (script hosted: lectures 1–5)
 - ◐ `cs-foundations` — CS: DSA, distributed systems, applied math, complexity
@@ -176,7 +176,7 @@ Status: ☐ not started · ◐ draft · ● reviewed
 
 ### 03-advanced
 - ◐ `advanced-analysis` — Advanced analysis & functional analysis
-- ◐ `galois-theory` — Galois theory
+- ◐ `galois-theory` — Galois theory (notes hosted: Chebotarev's density theorem)
 - ◐ `representation-theory` — Representation theory
 - ◐ `commutative-homological-algebra` — Commutative & homological algebra
 - ◐ `physics-symmetry` — Noether, topological groups, Lie algebras, gauge theory
@@ -208,6 +208,12 @@ Status: ☐ not started · ◐ draft · ● reviewed
   root-relative (`/materials/topology/predavanje-1.pdf`); the loader treats
   such a Link as a real link, and the middleware already serves everything
   under `/materials` without a session.
+- A hosted file is a PDF or one self-contained `.html` page (the lecture
+  notes on `algebra-intro` and `galois-theory`). Such a page is served as
+  it is, outside the site's layout, so it carries its own styles; those two
+  fetch only their fonts and MathJax from a CDN. The renderer opens both
+  kinds in a new tab. Say in the entry when a hosted page was AI-drafted:
+  with `matsek_materials` dropped, nothing else marks it.
 
 ## TODO
 

@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chebotarev Density Notes</title>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: lecture notes. Sticky contents rail on wide screens, one reading column (~68ch);
+   theorem environments are tinted, definitions are plain, proofs fold away. */
+:root {
+  --paper: #f3f4f6;
+  --sheet: #fbfbfc;
+  --ink: #1a202c;
+  --muted: #5a6373;
+  --rule: #d7dbe2;
+  --accent: #2f4597;
+  --tint: #e8ebf6;
+  --def: #19665f;
+  --proof: #eceef2;
+  --c-id: #2f7d4f;
+  --c-tr: #b06a12;
+  --c-cy: #6a3fa0;
+  --f-display: "Young Serif", "Georgia", serif;
+  --f-body: "Source Serif 4", "Georgia", "Cambria", serif;
+  --f-label: "IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11141a; --sheet: #161a22; --ink: #e2e5eb; --muted: #9aa2b1; --rule: #2a303b;
+    --accent: #9fb1f3; --tint: #1c2236; --def: #6fc6bc; --proof: #1a1f29;
+    --c-id: #6cc58f; --c-tr: #e5a554; --c-cy: #b998e8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11141a; --sheet: #161a22; --ink: #e2e5eb; --muted: #9aa2b1; --rule: #2a303b;
+  --accent: #9fb1f3; --tint: #1c2236; --def: #6fc6bc; --proof: #1a1f29;
+  --c-id: #6cc58f; --c-tr: #e5a554; --c-cy: #b998e8; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: 17.5px; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; }
+@media (max-width: 960px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* Contents rail */
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 28px); align-self: start; padding-top: 28px; max-height: calc(100vh - 40px); overflow-y: auto; }
+nav.toc h2 { font-family: var(--f-label); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc a { display: grid; grid-template-columns: 2.1em 1fr; text-decoration: none; color: var(--ink); font-size: 0.93rem; line-height: 1.35; padding: 5px 0; }
+nav.toc a span:first-child { font-family: var(--f-label); color: var(--muted); font-variant-numeric: tabular-nums; }
+nav.toc a:hover span:last-child { color: var(--accent); }
+.toc-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.btn { font-family: var(--f-label); font-weight: 500; font-size: 0.82rem; letter-spacing: 0.04em; background: transparent; color: var(--accent); border: 1px solid var(--rule); border-radius: 3px; padding: 6px 10px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+details.toc-mobile { display: none; }
+@media (max-width: 960px) {
+  nav.toc { display: none; }
+  details.toc-mobile { display: block; margin: 0 0 8px; border-bottom: 1px solid var(--rule); padding-block: 10px; }
+  details.toc-mobile summary { font-family: var(--f-label); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+  details.toc-mobile nav.toc { display: block; position: static; max-height: none; padding-top: 10px; }
+}
+
+/* Reading column */
+main { min-width: 0; max-width: 46rem; }
+header.hero { padding-block: 48px 28px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font-family: var(--f-label); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.1rem, 5.5vw, 3.3rem); line-height: 1.08; margin: 0 0 18px; text-wrap: balance; letter-spacing: -0.01em; }
+.hero-formula { font-size: 1.15rem; margin: 22px 0 14px; padding: 18px 0; border-block: 1px solid var(--rule); overflow-x: auto; }
+.lede { font-size: 1.12rem; color: var(--muted); margin: 0; max-width: 40rem; }
+
+section.chap { padding-top: 40px; }
+h2 { font-family: var(--f-display); font-weight: 400; font-size: 1.85rem; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; display: flex; gap: 0.6em; align-items: baseline; }
+h2 .num { font-family: var(--f-label); font-weight: 600; font-size: 0.95rem; color: var(--accent); letter-spacing: 0.05em; }
+h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.12rem; margin: 30px 0 4px; }
+p { margin: 0 0 14px; }
+.chap > .intro { color: var(--muted); font-style: italic; margin-bottom: 18px; }
+
+/* Environments */
+.env { margin: 20px 0; }
+.env .lab { display: block; font-family: var(--f-label); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 4px; }
+.env .lab em { font-style: normal; text-transform: none; letter-spacing: 0.02em; font-weight: 500; color: var(--muted); }
+.thm { background: var(--tint); border-top: 2px solid var(--accent); padding: 14px 18px 4px; }
+.thm .lab { color: var(--accent); }
+.thm .stmt { font-style: italic; }
+.thm.main { padding: 20px 22px 8px; font-size: 1.04rem; }
+.defn .lab { color: var(--def); }
+.defn { padding: 2px 0 0 0; }
+.defn dfn { font-style: normal; font-weight: 600; color: var(--def); }
+.ex .lab, .rem .lab { color: var(--muted); }
+.ex, .rem { border-top: 1px dotted var(--rule); padding-top: 10px; }
+
+details.proof { margin: 6px 0 20px; }
+details.proof > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-label); font-weight: 500; font-size: 0.86rem; letter-spacing: 0.05em; color: var(--accent); padding: 5px 10px 5px 8px; border: 1px solid var(--rule); border-radius: 3px; background: var(--sheet); }
+details.proof > summary::-webkit-details-marker { display: none; }
+details.proof > summary::before { content: ""; width: 0; height: 0; border-left: 6px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; transition: transform 0.15s; }
+details.proof[open] > summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { details.proof > summary::before { transition: none; } }
+details.proof > .body { background: var(--proof); padding: 16px 18px 6px; margin-top: 8px; position: relative; }
+details.proof > .body::after { content: "\220E"; display: block; text-align: right; color: var(--muted); margin: -6px 0 10px; }
+.thm + details.proof { margin-top: -10px; }
+.thm + details.proof > summary { border-top-left-radius: 0; border-top-right-radius: 0; border-top-color: transparent; background: var(--tint); }
+
+.display { overflow-x: auto; overflow-y: hidden; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
+ul, ol { padding-left: 1.3em; margin: 0 0 14px; }
+li { margin-bottom: 4px; }
+.steps { counter-reset: st; list-style: none; padding-left: 0; }
+.steps > li { counter-increment: st; display: grid; grid-template-columns: 2em minmax(0,1fr); gap: 4px; }
+.steps > li::before { content: counter(st) "."; font-family: var(--f-label); font-weight: 600; color: var(--accent); }
+
+.tablewrap { overflow-x: auto; margin: 14px 0 18px; }
+table { border-collapse: collapse; font-size: 0.95rem; min-width: 100%; }
+th, td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-label); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; }
+
+/* Interactive: x^3 - 2 */
+.lab-demo { background: var(--sheet); border: 1px solid var(--rule); padding: 18px 18px 14px; margin: 22px 0; }
+.lab-demo h4 { font-family: var(--f-label); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 14px; font-family: var(--f-label); font-size: 0.92rem; }
+.ctrl input[type="range"] { flex: 1 1 200px; accent-color: var(--accent); min-width: 0; }
+.ctrl output { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 13ch; }
+.bars { display: grid; gap: 14px; }
+.bar-row { display: grid; gap: 4px; }
+.bar-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: 0.93rem; }
+.bar-top .stat { font-family: var(--f-label); font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.86rem; }
+.track { position: relative; height: 14px; background: var(--proof); }
+.fill { position: absolute; inset: 0 auto 0 0; width: 0; }
+.mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.legend-note { font-size: 0.85rem; color: var(--muted); margin: 12px 0 0; font-family: var(--f-label); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.chip { font-family: var(--f-label); font-size: 0.82rem; font-variant-numeric: tabular-nums; padding: 2px 7px; border: 1px solid currentColor; border-radius: 2px; }
+.k-id { color: var(--c-id); } .k-tr { color: var(--c-tr); } .k-cy { color: var(--c-cy); }
+.bg-id { background: var(--c-id); } .bg-tr { background: var(--c-tr); } .bg-cy { background: var(--c-cy); }
+
+/* Field tower diagram */
+.tower { display: grid; grid-template-columns: auto auto auto; gap: 0 26px; justify-content: center; align-items: center; margin: 18px 0 22px; font-size: 1.02rem; }
+.tower .node { text-align: center; padding: 4px 10px; }
+.tower .edge { text-align: center; color: var(--muted); font-size: 0.86rem; font-family: var(--f-label); border-left: 1px solid var(--muted); margin-left: 50%; padding: 6px 0 6px 10px; text-align: left; min-height: 44px; display: flex; align-items: center; }
+.tower .hd { font-family: var(--f-label); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: center; padding-bottom: 6px; }
+.tower .side { color: var(--muted); font-family: var(--f-label); font-size: 0.86rem; }
+
+.reading li { margin-bottom: 6px; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    macros: {
+      QQ: '\\mathbb{Q}', ZZ: '\\mathbb{Z}', FF: '\\mathbb{F}', CC: '\\mathbb{C}', RR: '\\mathbb{R}',
+      OK: '\\mathcal{O}_K', OL: '\\mathcal{O}_L', OM: '\\mathcal{O}_M', cO: '\\mathcal{O}',
+      fp: '\\mathfrak{p}', fP: '\\mathfrak{P}', fq: '\\mathfrak{q}', fQ: '\\mathfrak{Q}',
+      fa: '\\mathfrak{a}', fb: '\\mathfrak{b}', fm: '\\mathfrak{m}',
+      Gal: '\\operatorname{Gal}', Frob: '\\operatorname{Frob}', Tr: '\\operatorname{Tr}',
+      Nm: '\\operatorname{N}', Cl: '\\operatorname{Cl}', disc: '\\operatorname{disc}',
+      Res: '\\operatorname{Res}', ord: '\\operatorname{ord}', id: '\\mathrm{id}'
+    }
+  },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <nav class="toc" id="toc-desktop" aria-label="Contents"></nav>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Algebraic number theory · lecture notes</p>
+      <h1>Chebotarev's Density Theorem</h1>
+      <div class="hero-formula">
+        $$\delta\bigl(\{\fp \text{ unramified in } L : \Frob_\fp = C\}\bigr) \;=\; \frac{|C|}{|G|}, \qquad G=\Gal(L/K),\ C\subseteq G \text{ a conjugacy class.}$$
+      </div>
+      <p class="lede">Every element of a Galois group shows up as a Frobenius element, and each one shows up equally often. These notes build every object in that sentence, starting from the ring of algebraic integers, and then prove it.</p>
+    </header>
+
+    <details class="toc-mobile">
+      <summary>Contents</summary>
+      <nav class="toc" id="toc-mobile" aria-label="Contents"></nav>
+    </details>
+
+    <!-- 0 -->
+    <section class="chap" id="roadmap" data-num="0" data-title="Roadmap">
+      <h2><span class="num">§0</span> Roadmap</h2>
+      <p>Take the polynomial $x^3-2$ and reduce it modulo many primes $p$. Modulo $31$ it splits into three linear factors; modulo $5$ it becomes a linear factor times an irreducible quadratic; modulo $7$ it stays irreducible. If you tabulate a few thousand primes you find the three patterns in proportions close to $\tfrac16,\ \tfrac12,\ \tfrac13$.</p>
+      <p>Those are exactly the proportions of the identity, the transpositions and the 3-cycles inside $S_3$, the Galois group of $x^3-2$. Chebotarev's theorem says this is a law of nature: for every Galois extension of number fields, each prime $\fp$ carries an element of the Galois group (its <em>Frobenius</em>), this element decides how $\fp$ factors, and as $\fp$ varies the Frobenius elements are uniformly distributed over the group.</p>
+      <p>The notes are organised in four parts.</p>
+      <ul>
+        <li><strong>Algebra (§1–§4).</strong> Rings of integers, unique factorisation of ideals, how primes split in extensions, and the Frobenius element.</li>
+        <li><strong>The statement (§5).</strong> Densities, the theorem, worked examples and corollaries (Dirichlet's theorem among them).</li>
+        <li><strong>Analysis (§6–§7).</strong> Dedekind zeta functions, Hecke $L$-functions, and the one deep input from class field theory, Artin reciprocity.</li>
+        <li><strong>The proof (§8).</strong> The abelian case by Dirichlet's character method, then the general case reduced to the cyclic case.</li>
+      </ul>
+      <div class="env rem">
+        <span class="lab">What is taken on trust</span>
+        <p>Two big theorems are used as black boxes and only sketched: Hecke's analytic continuation of $L$-functions and Artin's reciprocity law. Everything else is proved, at the level of an honest sketch. Proofs are folded; open the ones you want.</p>
+      </div>
+      <div class="env rem">
+        <span class="lab">Conventions</span>
+        <p>A <em>prime</em> of a number field means a nonzero prime ideal of its ring of integers. $\Nm$ denotes the absolute norm. Fields live inside $\CC$. Fraktur letters $\fp,\fq$ are primes downstairs, $\fP,\fQ$ primes upstairs.</p>
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section class="chap" id="integers" data-num="1" data-title="Algebraic integers">
+      <h2><span class="num">§1</span> Algebraic integers</h2>
+      <p class="intro">We want an analogue of $\ZZ$ inside any finite extension of $\QQ$. The right notion is "root of a monic integer polynomial".</p>
+
+      <div class="env defn">
+        <span class="lab">Definition 1.1 <em>number field</em></span>
+        <p>A <dfn>number field</dfn> is a finite field extension $K/\QQ$. Its degree is $n=[K:\QQ]$. By the primitive element theorem $K=\QQ(\alpha)$ for some $\alpha$, and there are exactly $n$ field embeddings $\sigma_1,\dots,\sigma_n : K\hookrightarrow\CC$.</p>
+      </div>
+
+      <div class="env defn">
+        <span class="lab">Definition 1.2 <em>algebraic integer</em></span>
+        <p>A complex number $\alpha$ is an <dfn>algebraic integer</dfn> if $f(\alpha)=0$ for some <em>monic</em> $f\in\ZZ[x]$.</p>
+      </div>
+
+      <div class="env ex">
+        <span class="lab">Examples</span>
+        <p>$\sqrt2$ (root of $x^2-2$), $i$, $\zeta_m=e^{2\pi i/m}$ (root of $x^m-1$), and the golden ratio $\tfrac{1+\sqrt5}{2}$ (root of $x^2-x-1$) are algebraic integers. $\tfrac12$ is not: by the rational root theorem a rational root of a monic integer polynomial is an integer. So the only rational algebraic integers are the elements of $\ZZ$.</p>
+      </div>
+
+      <p>It is not obvious that sums and products of algebraic integers are again algebraic integers: the minimal polynomial of $\sqrt2+\sqrt3$ is not something you want to compute by hand for every pair. The trick is to trade polynomials for finitely generated modules.</p>
+
+      <div class="env thm">
+        <span class="lab">Lemma 1.3 <em>finiteness criterion</em></span>
+        <p class="stmt">$\alpha\in\CC$ is an algebraic integer if and only if there is a nonzero finitely generated $\ZZ$-module $M\subset\CC$ with $\alpha M\subseteq M$.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>If $\alpha$ is a root of a monic polynomial of degree $d$, then $M=\ZZ[\alpha]$ is spanned by $1,\alpha,\dots,\alpha^{d-1}$, because the equation lets you rewrite $\alpha^d$ (and hence every higher power) in terms of lower ones.</p>
+        <p>Conversely, let $M=\ZZ m_1+\dots+\ZZ m_k$. Then $\alpha m_i=\sum_j a_{ij}m_j$ with $a_{ij}\in\ZZ$, that is $(\alpha I-A)\,\vec m=0$ for the integer matrix $A=(a_{ij})$. Since $\vec m\neq 0$, the matrix $\alpha I-A$ is singular, so $\det(\alpha I-A)=0$. This determinant is the characteristic polynomial of $A$ evaluated at $\alpha$: monic, integer coefficients.</p>
+        <p>The intuition: "integral" means "multiplication by $\alpha$ is an integer matrix on some lattice", and $\alpha$ is then an eigenvalue of that matrix.</p>
+      </div></details>
+
+      <div class="env thm">
+        <span class="lab">Theorem 1.4</span>
+        <p class="stmt">The algebraic integers form a subring $\overline{\ZZ}$ of $\CC$.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>If $\alpha,\beta$ are integral of degrees $d,e$, the module $M=\ZZ[\alpha,\beta]$ is spanned by the $de$ monomials $\alpha^i\beta^j$ with $i&lt;d$, $j&lt;e$. It is stable under multiplication by $\alpha\pm\beta$ and by $\alpha\beta$. Apply Lemma 1.3.</p>
+      </div></details>
+
+      <div class="env defn">
+        <span class="lab">Definition 1.5 <em>ring of integers</em></span>
+        <p>The <dfn>ring of integers</dfn> of a number field $K$ is $\OK=K\cap\overline{\ZZ}$. It is a subring of $K$ with $\cO_\QQ=\ZZ$.</p>
+      </div>
+
+      <p>Two easy facts make $\OK$ a good "integers of $K$". First, every $x\in K$ has the form $y/d$ with $y\in\OK$, $d\in\ZZ$: if $x$ satisfies $a_nx^n+\dots+a_0=0$ with integer coefficients, then $a_nx$ is integral. So $K$ is the fraction field of $\OK$. Second, by Gauss's lemma the minimal polynomial over $\QQ$ of an algebraic integer has integer coefficients.</p>
+
+      <div class="env ex">
+        <span class="lab">Example 1.6 <em>quadratic fields</em></span>
+        <p>Let $K=\QQ(\sqrt d)$ with $d\neq 0,1$ squarefree. Then</p>
+        $$\OK=\begin{cases}\ZZ[\sqrt d] &amp; d\equiv 2,3 \pmod 4,\\[2pt] \ZZ\!\left[\tfrac{1+\sqrt d}{2}\right] &amp; d\equiv 1\pmod 4.\end{cases}$$
+        <p>So $\cO_{\QQ(i)}=\ZZ[i]$, the Gaussian integers, while $\cO_{\QQ(\sqrt5)}$ contains the golden ratio and $\cO_{\QQ(\sqrt{-3})}=\ZZ[\omega]$ contains the cube roots of unity.</p>
+      </div>
+      <details class="proof"><summary>Why</summary><div class="body">
+        <p>$x=a+b\sqrt d$ ($a,b\in\QQ$, $b\ne0$) has minimal polynomial $t^2-2at+(a^2-db^2)$. So $x$ is integral iff $2a\in\ZZ$ and $a^2-db^2\in\ZZ$. If $a\in\ZZ$ this forces $b\in\ZZ$ (squarefree $d$). If $a\in\tfrac12+\ZZ$ then $4(a^2-db^2)\equiv 0 \pmod 4$ forces $b\in\tfrac12+\ZZ$ and $1-d\equiv 0\pmod 4$. That is the whole case split.</p>
+      </div></details>
+
+      <div class="env ex">
+        <span class="lab">Example 1.7 <em>cyclotomic fields</em></span>
+        <p>The symbol $\zeta_m$ (Greek zeta) means the complex number $e^{2\pi i/m}=\cos\frac{2\pi}{m}+i\sin\frac{2\pi}{m}$. It is a <dfn>primitive $m$-th root of unity</dfn>: $\zeta_m^m=1$, and no smaller positive power equals $1$. Its powers $1,\zeta_m,\dots,\zeta_m^{m-1}$ are the $m$ vertices of a regular $m$-gon on the unit circle.</p>
+        <p>The <dfn>$m$-th cyclotomic field</dfn> ("circle-dividing") is $\QQ(\zeta_m)$, the smallest field containing $\QQ$ and $\zeta_m$. Its degree is $[\QQ(\zeta_m):\QQ]=\varphi(m)$, Euler's function (the number of $1\le a\le m$ with $\gcd(a,m)=1$). The minimal polynomial of $\zeta_m$ is the cyclotomic polynomial $\Phi_m(x)=\prod_{\gcd(a,m)=1}(x-\zeta_m^a)$. Its ring of integers is $\ZZ[\zeta_m]$.</p>
+        <ul>
+          <li>$m=4$: $\zeta_4=i$, so $\QQ(\zeta_4)=\QQ(i)$ with ring of integers $\ZZ[i]$, the Gaussian integers from Example 1.6. Degree $\varphi(4)=2$, $\Phi_4=x^2+1$.</li>
+          <li>$m=3$: $\zeta_3=\omega=\frac{-1+\sqrt{-3}}{2}$, so $\QQ(\zeta_3)=\QQ(\sqrt{-3})$ with ring of integers $\ZZ[\omega]$. Degree $\varphi(3)=2$, $\Phi_3=x^2+x+1$.</li>
+          <li>$m=8$: $\zeta_8=\frac{1+i}{\sqrt2}$, and $\QQ(\zeta_8)=\QQ(i,\sqrt2)$ has degree $\varphi(8)=4$.</li>
+          <li>$p$ prime: $\QQ(\zeta_p)$ has degree $p-1$ and $\Phi_p=x^{p-1}+\dots+x+1$.</li>
+        </ul>
+        <p>Cyclotomic fields matter here because they are the fields behind Dirichlet's theorem (Example 4.10, Corollary 5.3).</p>
+      </div>
+
+      <div class="env ex">
+        <span class="lab">Example 1.8 <em>a pure cubic field</em></span>
+        <p>For $K=\QQ(\sqrt[3]{2})$ (not cyclotomic), one also has $\OK=\ZZ[\sqrt[3]2]$. In general $\OK$ need not be generated by a single element, so we cannot rely on this.</p>
+      </div>
+
+      <h3>Trace, norm and discriminant</h3>
+      <div class="env defn" id="def-norm">
+        <span class="lab">Definition 1.9 <em>trace and norm of an element</em></span>
+        <p>For $x\in K$ put $\Tr_{K/\QQ}(x)=\sum_i\sigma_i(x)$ and $\Nm_{K/\QQ}(x)=\prod_i\sigma_i(x)$, the sum and product of the images of $x$ under the $n$ embeddings $\sigma_i:K\hookrightarrow\CC$. Equivalently, they are the trace and determinant of the $\QQ$-linear map "multiply by $x$" on $K$. Both lie in $\QQ$, and for $x\in\OK$ they lie in $\ZZ$ (they are rational and integral). Example: in $\QQ(i)$, $\Nm(a+bi)=(a+bi)(a-bi)=a^2+b^2$ and $\Tr(a+bi)=2a$.</p>
+        <p><strong>Relative version.</strong> The same works over any base field. If $L/K$ is an extension of number fields of degree $m$, let $\tau_1,\dots,\tau_m$ be the embeddings $L\hookrightarrow\CC$ that fix $K$ pointwise, and put</p>
+        $$\Tr_{L/K}(x)=\sum_{j=1}^m\tau_j(x),\qquad \Nm_{L/K}(x)=\prod_{j=1}^m\tau_j(x).$$
+        <p>These lie in $K$, and for $x\in\OL$ they lie in $\OK$. When $L/K$ is Galois with group $G$, the $\tau_j$ are exactly the elements of $G$, so $\Nm_{L/K}(x)=\prod_{\sigma\in G}\sigma(x)$. Taking $K=\QQ$ recovers the absolute version above.</p>
+        <p>Do not confuse this with the norm of an <em>ideal</em>, $\Nm\fa=|\OK/\fa|$ (Definition 2.4). The two are related by $\Nm(x\OK)=|\Nm_{K/\QQ}(x)|$ (Proposition 2.5).</p>
+        <p>For a $\QQ$-basis $\omega_1,\dots,\omega_n$ of $K$ the <dfn>discriminant</dfn> is</p>
+        $$\disc(\omega_1,\dots,\omega_n)=\det\bigl(\Tr(\omega_i\omega_j)\bigr)=\det\bigl(\sigma_i(\omega_j)\bigr)^2\neq 0.$$
+        <p>It is nonzero because the trace form $(x,y)\mapsto\Tr(xy)$ is nondegenerate on a separable extension.</p>
+      </div>
+
+      <div class="env thm">
+        <span class="lab">Theorem 1.10 <em>integral basis</em></span>
+        <p class="stmt">$\OK$ is a free $\ZZ$-module of rank $n=[K:\QQ]$. A $\ZZ$-basis of $\OK$ is called an integral basis.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>The idea is to squeeze $\OK$ between two lattices of rank $n$.</p>
+        <p>Choose a primitive element $\alpha\in\OK$ (scale by an integer if needed). The lattice $\ZZ[\alpha]=\ZZ\oplus\ZZ\alpha\oplus\dots\oplus\ZZ\alpha^{n-1}$ lies in $\OK$. For the other side, let $D=\disc(1,\alpha,\dots,\alpha^{n-1})\neq0$. If $x=\sum_j c_j\alpha^j\in\OK$ with $c_j\in\QQ$, then for each $i$,</p>
+        $$\Tr(x\alpha^i)=\sum_j c_j\,\Tr(\alpha^{i+j})\in\ZZ.$$
+        <p>This is a linear system for the $c_j$ with integer matrix of determinant $D$; Cramer's rule gives $c_j\in\tfrac1D\ZZ$. So</p>
+        $$\ZZ[\alpha]\subseteq\OK\subseteq\tfrac1D\ZZ[\alpha].$$
+        <p>A subgroup of a free abelian group of rank $n$ that contains a free subgroup of rank $n$ is free of rank $n$.</p>
+      </div></details>
+
+      <div class="env defn">
+        <span class="lab">Definition 1.11 <em>discriminant of $K$</em></span>
+        <p>The <dfn>discriminant</dfn> $d_K$ is the discriminant of any integral basis. It is a nonzero integer independent of the choice (a change of basis has determinant $\pm1$, which gets squared). Examples: $d_{\QQ(i)}=-4$, $d_{\QQ(\sqrt5)}=5$; for $\QQ(\sqrt d)$ it is $d$ if $d\equiv1\pmod 4$ and $4d$ otherwise; $d_{\QQ(\sqrt[3]2)}=-108$.</p>
+      </div>
+      <p>The discriminant is a measure of how "arithmetically complicated" $K$ is. In §3 it will tell us exactly which primes ramify.</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="chap" id="ideals" data-num="2" data-title="Ideals and unique factorisation">
+      <h2><span class="num">§2</span> Ideals and unique factorisation</h2>
+      <p class="intro">Elements of $\OK$ need not factor uniquely. Ideals do, and that is what makes the whole subject work.</p>
+
+      <div class="env ex">
+        <span class="lab">Example 2.1 <em>the failure</em></span>
+        <p>In $\ZZ[\sqrt{-5}]$ we have $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$, and all four factors are irreducible and pairwise non-associate (check norms: $4,9,6,6$, and there are no elements of norm $2$ or $3$). Kummer's fix was to invent "ideal numbers" that sit underneath. In modern language, with</p>
+        $$\fp_2=(2,1+\sqrt{-5}),\quad \fp_3=(3,1+\sqrt{-5}),\quad \fp_3'=(3,1-\sqrt{-5}),$$
+        <p>one has $(2)=\fp_2^2$, $(3)=\fp_3\fp_3'$, $(1+\sqrt{-5})=\fp_2\fp_3$, $(1-\sqrt{-5})=\fp_2\fp_3'$. Both factorisations of $6$ are the same ideal factorisation $(6)=\fp_2^2\fp_3\fp_3'$, grouped differently.</p>
+      </div>
+
+      <div class="env thm">
+        <span class="lab">Theorem 2.2 <em>$\OK$ is a Dedekind domain</em></span>
+        <p class="stmt">$\OK$ is Noetherian, integrally closed in $K$, and every nonzero prime ideal of $\OK$ is maximal with finite residue field.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <ul>
+          <li><strong>Noetherian:</strong> every ideal is a subgroup of $\OK\cong\ZZ^n$, hence finitely generated even as a group.</li>
+          <li><strong>Integrally closed:</strong> if $x\in K$ satisfies a monic equation with coefficients in $\OK$, then $\ZZ[\text{coefficients},x]$ is a finitely generated $\ZZ$-module, so $x$ is integral over $\ZZ$ (Lemma 1.3), so $x\in\OK$.</li>
+          <li><strong>Primes are maximal:</strong> let $\fp\neq0$ be prime and $0\neq\alpha\in\fp$. Then $\Nm(\alpha)=\alpha\cdot\prod_{i\ge2}\sigma_i(\alpha)$ is a nonzero integer lying in $\fp$ (the second factor is in $\OK$ because $\Nm(\alpha)/\alpha\in K$ is integral). So $\fp\cap\ZZ=p\ZZ$ for a prime $p$, and $\OK/\fp$ is a quotient of $\OK/p\OK\cong(\ZZ/p)^n$. A finite integral domain is a field.</li>
+        </ul>
+      </div></details>
+
+      <div class="env thm">
+        <span class="lab">Theorem 2.3 <em>unique factorisation of ideals</em></span>
+        <p class="stmt">Every nonzero ideal $\fa\subseteq\OK$ factors as $\fa=\fp_1^{a_1}\cdots\fp_r^{a_r}$ with distinct primes $\fp_i$ and $a_i\ge1$, uniquely up to order. Moreover the nonzero fractional ideals form a group, and "to contain is to divide": $\fa\supseteq\fb \iff \fa\mid\fb$.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>The engine is that every prime ideal has an inverse.</p>
+        <ol class="steps">
+          <li><div><strong>Primes underneath.</strong> Every nonzero ideal contains a product of nonzero primes. (Take a maximal counterexample using Noetherianity; it is not prime, so there are $x,y\notin\fa$ with $xy\in\fa$; then $\fa+(x)$ and $\fa+(y)$ are bigger, so they contain products of primes, and their product lies in $\fa$.)</div></li>
+          <li><div><strong>Inverses.</strong> For a prime $\fp$ let $\fp^{-1}=\{x\in K: x\fp\subseteq\OK\}$. Using step 1 one finds an element of $\fp^{-1}$ outside $\OK$. Then $\fp\subseteq\fp\fp^{-1}\subseteq\OK$, and maximality of $\fp$ leaves two options. If $\fp\fp^{-1}=\fp$, every element of $\fp^{-1}$ preserves the finitely generated module $\fp$, hence is integral (Lemma 1.3), hence lies in $\OK$ by integral closure, which is false. So $\fp\fp^{-1}=\OK$.</div></li>
+          <li><div><strong>Existence.</strong> If $\fa\neq\OK$, pick a prime $\fp\supseteq\fa$. Then $\fa\subsetneq\fa\fp^{-1}\subseteq\OK$, so we have "divided by $\fp$" and made the ideal strictly larger. Noetherianity stops this process after finitely many steps.</div></li>
+          <li><div><strong>Uniqueness.</strong> If $\fp_1\cdots\fp_r=\fq_1\cdots\fq_s$, then $\fp_1$ contains the right side, so contains some $\fq_j$ (prime ideals behave like prime numbers), so $\fp_1=\fq_j$ (both maximal). Multiply by $\fp_1^{-1}$ and induct.</div></li>
+        </ol>
+      </div></details>
+
+      <div class="env defn">
+        <span class="lab">Definition 2.4 <em>norm of an ideal, residue field</em></span>
+        <p>The <dfn>norm</dfn> of a nonzero ideal is $\Nm\fa=|\OK/\fa|$, a positive integer. For a prime $\fp$ above $p$ the <dfn>residue field</dfn> $k_\fp=\OK/\fp$ is a finite field $\FF_{p^f}$, and $\Nm\fp=p^f$.</p>
+      </div>
+
+      <div class="env thm">
+        <span class="lab">Proposition 2.5</span>
+        <p class="stmt">The norm is multiplicative, $\Nm(\fa\fb)=\Nm\fa\,\Nm\fb$, and for principal ideals $\Nm(\alpha\OK)=|\Nm_{K/\QQ}(\alpha)|$.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>By unique factorisation it suffices to show $|\OK/\fa\fp|=|\OK/\fa|\cdot|\OK/\fp|$, i.e. that $\fa/\fa\fp$ has exactly $\Nm\fp$ elements. It is a $k_\fp$-vector space, and its subspaces correspond to ideals between $\fa\fp$ and $\fa$; by "to contain is to divide" there are none strictly in between, so it is one-dimensional.</p>
+        <p>For a principal ideal, $|\OK/\alpha\OK|$ is the index of the lattice $\alpha\OK$ in $\OK$, which is $|\det|$ of multiplication by $\alpha$ in an integral basis, which is $|\Nm(\alpha)|$.</p>
+      </div></details>
+
+      <div class="env rem">
+        <span class="lab">Remark 2.6 <em>class group</em></span>
+        <p>The quotient of the group of fractional ideals by the principal ones is the <dfn>class group</dfn> $\Cl_K$. Minkowski's geometry of numbers shows it is finite; its order $h_K$ measures how far $\OK$ is from being a UFD. ($h_{\QQ(\sqrt{-5})}=2$.) It will reappear in the residue of the zeta function and, in a refined form (ray class groups), in class field theory.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="chap" id="splitting" data-num="3" data-title="How primes split">
+      <h2><span class="num">§3</span> How primes split</h2>
+      <p class="intro">A prime of a small field usually stops being prime in a bigger one. The way it breaks up is recorded by two numbers per piece.</p>
+
+      <div class="env defn">
+        <span class="lab">Definition 3.1 <em>ramification index and residue degree</em></span>
+        <p>Let $L/K$ be an extension of number fields of degree $n$ and $\fp$ a prime of $K$. In $\OL$ factor</p>
+        $$\fp\OL=\fP_1^{e_1}\cdots\fP_g^{e_g}.$$
+        <p>The primes $\fP_i$ are the primes of $L$ <dfn>lying over</dfn> $\fp$ (equivalently, $\fP_i\cap\OK=\fp$). The exponent $e_i=e(\fP_i|\fp)$ is the <dfn>ramification index</dfn>; the degree $f_i=f(\fP_i|\fp)=[k_{\fP_i}:k_\fp]$ is the <dfn>residue degree</dfn>. So $\Nm\fP_i=(\Nm\fp)^{f_i}$.</p>
+      </div>
+
+      <div class="env thm">
+        <span class="lab">Theorem 3.2 <em>fundamental identity</em></span>
+        <p class="stmt">$\displaystyle\sum_{i=1}^g e_if_i=n.$</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>Count the elements of $\OL/\fp\OL$ in two ways. Take $K=\QQ$ for simplicity. On one hand $\OL\cong\ZZ^n$, so $|\OL/p\OL|=p^n$. On the other hand the Chinese remainder theorem gives</p>
+        $$\OL/p\OL\;\cong\;\prod_i \OL/\fP_i^{e_i},\qquad |\OL/\fP_i^{e_i}|=(\Nm\fP_i)^{e_i}=p^{f_ie_i}.$$
+        <p>Compare exponents. For general $K$ the same argument works after localising at $\fp$: over the local ring $\cO_{K,\fp}$, which is a PID, the integral closure of $\cO_{K,\fp}$ in $L$ is free of rank $n$.</p>
+      </div></details>
+
+      <div class="env defn">
+        <span class="lab">Definition 3.3 <em>vocabulary</em></span>
+        <p>$\fp$ is <dfn>ramified</dfn> in $L$ if some $e_i&gt;1$, and <dfn>unramified</dfn> otherwise. It <dfn>splits completely</dfn> if $g=n$ (all $e_i=f_i=1$), and is <dfn>inert</dfn> if $g=1,\ f_1=n$ ($\fp\OL$ stays prime).</p>
+      </div>
+
+      <p>How do you actually factor $p\OK$? When $\OK$ is generated by one element you just factor a polynomial mod $p$.</p>
+
+      <div class="env thm">
+        <span class="lab">Theorem 3.4 <em>Dedekind–Kummer</em></span>
+        <p class="stmt">Let $K=\QQ(\alpha)$ with $\alpha\in\OK$ of minimal polynomial $f$, and let $p$ be a prime not dividing the index $[\OK:\ZZ[\alpha]]$ (for instance, $p\nmid\disc f$). If $\bar f=\bar g_1^{e_1}\cdots\bar g_r^{e_r}$ is the factorisation into distinct monic irreducibles in $\FF_p[x]$, then</p>
+        $$p\OK=\fp_1^{e_1}\cdots\fp_r^{e_r},\qquad \fp_i=(p,\,g_i(\alpha)),\qquad f(\fp_i|p)=\deg g_i,$$
+        <p class="stmt">where $g_i$ is any lift of $\bar g_i$ to $\ZZ[x]$.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>When $\OK=\ZZ[\alpha]\cong\ZZ[x]/(f)$ this is just a computation of a quotient ring:</p>
+        $$\OK/p\OK\;\cong\;\FF_p[x]/(\bar f)\;\cong\;\prod_i \FF_p[x]/(\bar g_i^{e_i})$$
+        <p>by CRT. The maximal ideals of the right side are the $(\bar g_i)$, with residue fields $\FF_p[x]/(\bar g_i)$ of degree $\deg g_i$; pulling back gives the $\fp_i$. The product $\prod\fp_i^{e_i}$ is contained in $p\OK$ because $\prod g_i(\alpha)^{e_i}\equiv f(\alpha)=0$ mod $p$, and comparing norms ($\sum e_i\deg g_i=\deg f=n$) gives equality. If $p$ does not divide the index, $\ZZ[\alpha]$ and $\OK$ look the same mod $p$, and the argument goes through.</p>
+      </div></details>
+
+      <div class="env ex">
+        <span class="lab">Example 3.5 <em>Gaussian integers</em></span>
+        <p>$K=\QQ(i)$, $f=x^2+1$.</p>
+        <ul>
+          <li>$p=2$: $x^2+1\equiv(x+1)^2$. Ramified: $(2)=(1+i)^2$.</li>
+          <li>$p\equiv1\pmod 4$: $-1$ is a square mod $p$, so $x^2+1$ has two roots. Splits: $5=(2+i)(2-i)$, $13=(3+2i)(3-2i)$.</li>
+          <li>$p\equiv3\pmod 4$: no square root of $-1$. Inert: $(3)$ stays prime, with residue field $\FF_9$.</li>
+        </ul>
+        <p>This recovers Fermat's two-squares theorem: $p=a^2+b^2$ iff $p=2$ or $p\equiv1\pmod 4$. Notice already that the behaviour of $p$ depends only on $p$ mod $4$. Keep that in mind for §7.</p>
+      </div>
+
+      <div class="env ex">
+        <span class="lab">Example 3.6 <em>a cubic field</em></span>
+        <p>$K=\QQ(\sqrt[3]2)$, $\OK=\ZZ[\sqrt[3]2]$, $f=x^3-2$, $d_K=-108=-2^2\cdot3^3$.</p>
+        <ul>
+          <li>$p=5$: cubing is a bijection on $\FF_5^\times$ (as $3\nmid4$), and $3^3=27\equiv2$. So $x^3-2\equiv(x-3)(x^2+3x+4)$, and the quadratic has discriminant $-7\equiv3$, a non-square mod 5. So $5\OK=\fp_1\fp_2$ with $f=1,2$.</li>
+          <li>$p=7$: the cubes mod $7$ are $\{0,1,6\}$, so $2$ is not a cube and $x^3-2$ is irreducible. $7$ is inert.</li>
+          <li>$p=31$: $4^3=64\equiv2$ and $5$ is a primitive cube root of unity mod $31$, so the roots are $4,20,7$. $31$ splits completely.</li>
+          <li>$p=2,3$: $x^3-2\equiv x^3$ and $(x+1)^3$. Both ramify.</li>
+        </ul>
+      </div>
+
+      <div class="env thm">
+        <span class="lab">Theorem 3.7 <em>ramified primes</em></span>
+        <p class="stmt">A rational prime $p$ ramifies in $K$ if and only if $p\mid d_K$. In particular only finitely many primes ramify.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>Look at the finite $\FF_p$-algebra $A=\OK/p\OK\cong\prod_i\OK/\fp_i^{e_i}$. Reducing an integral basis mod $p$ gives a basis of $A$, and $d_K \bmod p$ is the discriminant of the trace form $(x,y)\mapsto\Tr_{A/\FF_p}(xy)$ on $A$.</p>
+        <ul>
+          <li>If some $e_i&gt;1$, then $A$ has a nonzero nilpotent element $x$. For every $y$, $xy$ is nilpotent, so multiplication by $xy$ has trace $0$. Hence $x$ is in the kernel of the trace form, which is degenerate, so $p\mid d_K$.</li>
+          <li>If all $e_i=1$, then $A$ is a product of finite fields. Finite fields are perfect, so each extension $k_{\fp_i}/\FF_p$ is separable and has a nondegenerate trace form. So $p\nmid d_K$.</li>
+        </ul>
+        <p>Intuition: ramification means "roots colliding mod $p$", and the discriminant is the product of squared differences of roots.</p>
+      </div></details>
+      <p>The same statement holds relative to any base field $K$, with the relative discriminant ideal of $L/K$. From now on we will happily ignore the finitely many ramified primes: they never affect a density.</p>
+    </section>
+
+    <!-- 4 -->
+    <section class="chap" id="frobenius" data-num="4" data-title="Galois action and Frobenius">
+      <h2><span class="num">§4</span> Galois action and Frobenius</h2>
+      <p class="intro">When $L/K$ is Galois, the Galois group shuffles the primes above $\fp$. The stabiliser of one of them contains a canonical element, the Frobenius, and it is the protagonist of the theorem.</p>
+      <p>Fix a Galois extension $L/K$ with group $G=\Gal(L/K)$ and degree $n=|G|$. Every $\sigma\in G$ maps $\OL$ to itself and maps primes to primes; if $\fP$ lies over $\fp$, so does $\sigma\fP$ (because $\sigma$ fixes $\fp\subseteq K$).</p>
+
+      <div class="env thm">
+        <span class="lab">Theorem 4.1 <em>transitivity</em></span>
+        <p class="stmt">$G$ acts transitively on the set of primes of $L$ lying over $\fp$.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>Suppose $\fQ$ lies over $\fp$ but is not of the form $\sigma\fP$. By the Chinese remainder theorem choose $x\in\OL$ with</p>
+        $$x\equiv0 \pmod{\fQ},\qquad x\equiv1 \pmod{\sigma\fP}\ \text{ for all }\sigma\in G.$$
+        <p>Now take the <em>relative norm</em> of $x$: the product of all its Galois conjugates,</p>
+        $$\Nm_{L/K}(x)=\prod_{\sigma\in G}\sigma(x).$$
+        <p>This is the relative norm of an element from <a href="#def-norm">Definition 1.9</a>, not the ideal norm $\Nm\fp=|\OK/\fp|$. It has three properties:</p>
+        <ul>
+          <li>it lies in $K$. The factors are the numbers $\sigma(x)$, one for each $\sigma\in G$ (this has nothing to do with primes). Apply any $\tau\in G$: since $\tau$ is a ring homomorphism,
+            $$\tau\bigl(\Nm_{L/K}(x)\bigr)=\prod_{\sigma\in G}\tau\bigl(\sigma(x)\bigr)=\prod_{\sigma\in G}(\tau\sigma)(x)=\prod_{\rho\in G}\rho(x)=\Nm_{L/K}(x),$$
+            where the third step substitutes $\rho=\tau\sigma$: as $\sigma$ runs over $G$, so does $\tau\sigma$, each element once (multiplying by $\tau$ is a bijection $G\to G$). So $\Nm_{L/K}(x)$ is fixed by every element of $G$, and by the fundamental theorem of Galois theory the elements of $L$ fixed by all of $G=\Gal(L/K)$ are exactly the elements of $K$. For example, in $\QQ(i)/\QQ$: complex conjugation swaps the two factors of $(a+bi)(a-bi)$, and the product $a^2+b^2$ is rational;</li>
+          <li>it lies in $\OL$ (a product of algebraic integers), so it lies in $\OK$;</li>
+          <li>it lies in $\fQ$, because the factor with $\sigma=\id$ is $x\in\fQ$ and $\fQ$ is an ideal.</li>
+        </ul>
+        <p>So $\Nm_{L/K}(x)\in\OK\cap\fQ=\fp\subseteq\fP$. Since $\fP$ is prime, some $\sigma(x)\in\fP$, i.e. $x\in\sigma^{-1}\fP$. But $x\equiv1$ mod $\sigma^{-1}\fP$. Contradiction.</p>
+      </div></details>
+
+      <div class="env thm">
+        <span class="lab">Corollary 4.2</span>
+        <p class="stmt">In a Galois extension all the $e_i$ are equal and all the $f_i$ are equal: $\fp\OL=(\fP_1\cdots\fP_g)^e$ and $efg=n$.</p>
+      </div>
+      <p>(Apply $\sigma$ to the factorisation: it permutes the $\fP_i$ transitively while preserving exponents and residue degrees.)</p>
+
+      <div class="env defn">
+        <span class="lab">Definition 4.3 <em>decomposition and inertia groups</em></span>
+        <p>For a prime $\fP$ of $L$ over $\fp$:</p>
+        $$D_\fP=\{\sigma\in G:\sigma\fP=\fP\},\qquad I_\fP=\{\sigma\in D_\fP:\sigma(x)\equiv x \pmod\fP\ \ \forall x\in\OL\}.$$
+        <p>$D_\fP$ is the <dfn>decomposition group</dfn> (the stabiliser), $I_\fP$ the <dfn>inertia group</dfn>. By orbit-stabiliser, $|D_\fP|=n/g=ef$.</p>
+      </div>
+      <p>Every $\sigma\in D_\fP$ preserves $\fP$, so it induces an automorphism $\bar\sigma$ of the residue field $k_\fP=\OL/\fP$ fixing $k_\fp$. This gives a homomorphism $D_\fP\to\Gal(k_\fP/k_\fp)$ whose kernel is $I_\fP$ by definition.</p>
+
+      <p>The target group $\Gal(k_\fP/k_\fp)$ is the Galois group of an extension of <em>finite</em> fields, and those are always cyclic, for a very concrete reason.</p>
+      <div class="env thm">
+        <span class="lab">Lemma <em>Galois groups of finite fields</em></span>
+        <p class="stmt">Let $q$ be a prime power and $f\ge1$. The extension $\FF_{q^f}/\FF_q$ is Galois, and its Galois group is cyclic of order $f$, generated by the power map $\phi(y)=y^q$.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <ul>
+          <li><strong>$\phi$ is an automorphism fixing $\FF_q$.</strong> In characteristic $p$, $(a+b)^p=a^p+b^p$ (the middle binomial coefficients are divisible by $p$), so $\phi$ respects addition as well as multiplication. It is injective, as is every field homomorphism, hence bijective on a finite set. It fixes $\FF_q$ because the group $\FF_q^\times$ has order $q-1$, so $y^{q-1}=1$ and $y^q=y$ there.</li>
+          <li><strong>$\phi$ has order exactly $f$.</strong> The group $\FF_{q^f}^\times$ has order $q^f-1$, so $\phi^f(y)=y^{q^f}=y$ for all $y$. If $\phi^k=\id$ for some $k&lt;f$, every one of the $q^f$ elements would be a root of $y^{q^k}-y$, a polynomial with only $q^k&lt;q^f$ roots.</li>
+          <li><strong>The group has exactly $f$ elements.</strong> $\FF_{q^f}$ is the splitting field over $\FF_q$ of $y^{q^f}-y$, a separable polynomial (its derivative is $-1$), so the extension is Galois of degree $f$, and its group has order $f$.</li>
+        </ul>
+        <p>A group of order $f$ containing an element of order $f$ is cyclic, generated by that element.</p>
+      </div></details>
+
+      <div class="env thm">
+        <span class="lab">Theorem 4.4</span>
+        <p class="stmt">The map $D_\fP\to\Gal(k_\fP/k_\fp)$ is surjective. Hence $D_\fP/I_\fP\cong\Gal(k_\fP/k_\fp)$, which is cyclic of order $f$, and $|I_\fP|=e$.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>Pick $\theta\in\OL$ whose reduction $\bar\theta$ generates $k_\fP$ over $k_\fp$, and (by CRT) such that $\theta\in\tau\fP$ for every prime $\tau\fP\neq\fP$ above $\fp$. Consider</p>
+        $$h(x)=\prod_{\sigma\in G}(x-\sigma\theta)\in\OK[x].$$
+        <p>Reduce mod $\fP$. If $\sigma\notin D_\fP$ then $\sigma^{-1}\fP\neq\fP$, so $\theta\in\sigma^{-1}\fP$ and $\sigma\theta\in\fP$: those roots reduce to $0$. So the nonzero roots of $\bar h$ are the $\overline{\sigma\theta}$ with $\sigma\in D_\fP$.</p>
+        <p>Any automorphism $\tau\in\Gal(k_\fP/k_\fp)$ sends $\bar\theta$ to another root of $\bar h$, nonzero since $\bar\theta\ne0$. So $\tau(\bar\theta)=\overline{\sigma\theta}=\bar\sigma(\bar\theta)$ for some $\sigma\in D_\fP$. Since $\bar\theta$ generates $k_\fP$, $\tau=\bar\sigma$.</p>
+        <p>Counting: $|D_\fP|=ef$ and the image has order $f$, so $|I_\fP|=e$.</p>
+      </div></details>
+
+      <p>Now the key point. The Galois group of a finite field extension $k_\fP/k_\fp$ has a canonical generator, the power map $y\mapsto y^{q}$ with $q=|k_\fp|=\Nm\fp$. If $\fp$ is unramified then $I_\fP=1$, so $D_\fP\cong\Gal(k_\fP/k_\fp)$ and this canonical generator lifts uniquely.</p>
+
+      <div class="env defn">
+        <span class="lab">Definition 4.5 <em>Frobenius element</em></span>
+        <p>Let $\fp$ be unramified in $L$ and $\fP\mid\fp$. The <dfn>Frobenius element</dfn> $\Frob_\fP\in G$ is the unique $\sigma\in D_\fP$ with</p>
+        $$\sigma(x)\equiv x^{\Nm\fp}\pmod\fP\qquad\text{for all }x\in\OL.$$
+        <p>It generates $D_\fP$ and has order $f=f(\fP|\fp)$.</p>
+      </div>
+      <p>Read the definition this way: the Frobenius is "raising to the $p$-th power", the most natural operation in characteristic $p$, lifted to characteristic $0$ as a genuine field automorphism.</p>
+
+      <div class="env thm">
+        <span class="lab">Proposition 4.6 <em>conjugation</em></span>
+        <p class="stmt">For $\tau\in G$: $D_{\tau\fP}=\tau D_\fP\tau^{-1}$ and $\Frob_{\tau\fP}=\tau\,\Frob_\fP\,\tau^{-1}$.</p>
+      </div>
+      <details class="proof"><summary>Proof</summary><div class="body">
+        <p>Let $\sigma=\Frob_\fP$ and $q=\Nm\fp$. For $x\in\OL$ put $y=\tau^{-1}x$. Then $\sigma(y)-y^q\in\fP$, and applying $\tau$ gives $\tau\sigma\tau^{-1}(x)-x^q\in\tau\fP$. Also $\tau\sigma\tau^{-1}$ fixes $\tau\fP$. By uniqueness it is $\Frob_{\tau\fP}$.</p>
+      </div></details>
+
+      <div class="env defn">
+        <span class="lab">Definition 4.7 <em>Frobenius class, Artin symbol</em></span>
+        <p>Since the primes above $\fp$ form one $G$-orbit (Theorem 4.1), Proposition 4.6 shows that $\{\Frob_\fP:\fP\mid\fp\}$ is a full <dfn>conjugacy class</dfn> of $G$. We write $\Frob_\fp$ for it. If $G$ is abelian the class is a single element, the <dfn>Artin symbol</dfn> $\left(\tfrac{L/K}{\fp}\right)$.</p>
+      </div>
+
+      <div class="env rem">
+        <span class="lab">Notation <em>element or class?</em></span>
+        <p>The letter in the subscript decides it.</p>
+        <ul>
+          <li>$\Frob_\fP$, with an uppercase $\fP$ (a prime of the big field $L$), is a single <strong>element</strong> of $G$.</li>
+          <li>$\Frob_\fp$, with a lowercase $\fp$ (a prime of the base field $K$), is a <strong>conjugacy class</strong> of $G$: the set of all $\Frob_\fP$ for the primes $\fP$ above $\fp$.</li>
+        </ul>
+        <p>The class is all we can attach to $\fp$ without choosing a prime above it, since changing the choice $\fP\mapsto\tau\fP$ conjugates the element. In $S_3$ for $x^3-2$, for instance, $\Frob_p$ for $p=5$ is "the transpositions", while each of the three primes above $5$ picks out one particular transposition.</p>
+      </div>
+
+      <div class="env thm">
+        <span class="lab">Proposition 4.8 <em>functoriality</em></span>
+        <p class="stmt">Let $K\subseteq M\subseteq L$, let $\fP$ be a prime of $L$ unramified over $\fp$, and put $\fQ=\fP\cap M$.</p>
+        <ol type="a">
+          <li class="stmt">(down) If $M/K$ is Galois, then $\Frob_{M/K}(\fQ)=\Frob_{L/K}(\fP)\big|_M$.</li>
+          <li class="stmt">(up) $L/M$ is Galois, and $\Frob_{L/M}(\fP)=\Frob_{L/K}(\fP)^{\,f(\fQ|\fp)}$.</li>
+        </ol>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>(a) The restriction of $\Frob_{L/K}(\fP)$ to $M$ fixes $\fQ$ and acts as $x\mapsto x^{\Nm\fp}$ mod $\fQ$ on $\OM$. That is the defining property of $\Frob_{M/K}(\fQ)$.</p>
+        <p>(b) Let $\varphi=\Frob_{L/K}(\fP)$ and $f=f(\fQ|\fp)$, so $\Nm\fQ=(\Nm\fp)^f$. On $k_\fP$, $\Frob_{L/M}(\fP)$ acts as $y\mapsto y^{\Nm\fQ}=\bigl(y^{\Nm\fp}\bigr)^{f}$, which is how $\varphi^f$ acts. Both lie in $D_\fP(L/K)$, which maps injectively to $\Gal(k_\fP/k_\fp)$ since $\fp$ is unramified. So they are equal.</p>
+      </div></details>
+
+      <p>The Frobenius doesn't just exist; it <em>sees</em> the factorisation of $\fp$.</p>
+
+      <div class="env thm">
+        <span class="lab">Proposition 4.9 <em>Frobenius reads off the factorisation</em></span>
+        <p class="stmt">Let $\fp$ be unramified in the Galois extension $L/K$.</p>
+        <ol type="a">
+          <li class="stmt">$\fp$ splits completely in $L$ $\iff$ $\Frob_\fp=\{1\}$.</li>
+          <li class="stmt">Let $f\in\ZZ[x]$ be monic, separable, with splitting field $L$ over $K=\QQ$, and let $p\nmid\disc f$. Then $\Frob_p$ permutes the roots of $f$, and its cycle type $(d_1,\dots,d_r)$ is the list of degrees of the irreducible factors of $f\bmod p$.</li>
+        </ol>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>(a) $\Frob_\fP$ has order $f$. Splitting completely means $e=f=1$, and for unramified $\fp$ that means $f=1$.</p>
+        <p>(b) Let $\alpha_1,\dots,\alpha_m\in\OL$ be the roots of $f$ and $\fP\mid p$. Reduction mod $\fP$ is injective on the roots, since $\prod_{i&lt;j}(\alpha_i-\alpha_j)^2=\disc f\notin\fP$. The reductions $\bar\alpha_i$ are the roots of $\bar f$ in $k_\fP$. Because $\Frob_\fP(\alpha_i)\equiv\alpha_i^p$, the permutation of the roots induced by $\Frob_\fP$ corresponds exactly to the permutation $y\mapsto y^p$ of the $\bar\alpha_i$. The orbits of $y\mapsto y^p$ on the roots of a separable polynomial over $\FF_p$ are the root sets of its irreducible factors, and an orbit of length $d$ is a factor of degree $d$. Changing $\fP$ conjugates $\Frob_\fP$ and doesn't change the cycle type.</p>
+      </div></details>
+
+      <div class="env ex">
+        <span class="lab">Example 4.10 <em>cyclotomic fields</em></span>
+        <p>Let $L=\QQ(\zeta_m)$, so $G\cong(\ZZ/m)^\times$ via $\sigma_a(\zeta_m)=\zeta_m^a$. For every prime $p\nmid m$,</p>
+        $$\Frob_p=\sigma_p,\qquad\text{i.e. }\Frob_p\ \text{"is" }\ p\bmod m.$$
+        <p>Consequently $p$ splits completely in $\QQ(\zeta_m)$ iff $p\equiv1\pmod m$, and in general $f(\fP|p)$ is the order of $p$ in $(\ZZ/m)^\times$.</p>
+      </div>
+      <details class="proof"><summary>Proof</summary><div class="body">
+        <p>Elements of $\OL=\ZZ[\zeta_m]$ are $x=\sum a_i\zeta_m^i$. In characteristic $p$ the binomial theorem collapses ("freshman's dream") and $a_i^p\equiv a_i$, so</p>
+        $$x^p\equiv\sum a_i\zeta_m^{ip}=\sigma_p(x)\pmod{p}.$$
+        <p>So $\sigma_p$ satisfies the defining congruence for every prime above $p$ at once. It also fixes each such prime: if $x\in\fP$ then $\sigma_p(x)\equiv x^p\in\fP$. By uniqueness, $\sigma_p=\Frob_\fP$.</p>
+      </div></details>
+
+      <div class="env ex">
+        <span class="lab">Example 4.11 <em>the splitting field of $x^3-2$</em></span>
+        <p>$L=\QQ(\sqrt[3]2,\omega)$ with $\omega=e^{2\pi i/3}$, $G\cong S_3$ acting on the three roots $\sqrt[3]2,\ \omega\sqrt[3]2,\ \omega^2\sqrt[3]2$. Only $2$ and $3$ ramify. By Proposition 4.9, for $p\ge5$:</p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Condition on $p$</th><th>$x^3-2 \bmod p$</th><th>$\Frob_p$</th><th>Class size</th></tr></thead>
+          <tbody>
+            <tr><td>$p\equiv1 \ (3)$, $2$ a cube mod $p$</td><td>$1+1+1$</td><td>identity</td><td class="num">1</td></tr>
+            <tr><td>$p\equiv2 \ (3)$</td><td>$1+2$</td><td>transposition</td><td class="num">3</td></tr>
+            <tr><td>$p\equiv1 \ (3)$, $2$ not a cube</td><td>$3$</td><td>3-cycle</td><td class="num">2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>(When $p\equiv2\pmod3$, cubing is a bijection of $\FF_p$, so there is exactly one root. When $p\equiv1\pmod3$, $\FF_p$ contains the cube roots of unity, so the number of roots is $0$ or $3$.) Notice how the restriction of $\Frob_p$ to the quadratic subfield $\QQ(\omega)$ is "$p$ mod $3$", as Proposition 4.8(a) and Example 4.10 predict: transpositions are odd, exactly the primes $p\equiv2\pmod3$.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="chap" id="statement" data-num="5" data-title="The theorem">
+      <h2><span class="num">§5</span> The theorem</h2>
+      <p class="intro">To say "how often" a set of primes occurs we need a notion of density.</p>
+
+      <div class="env defn">
+        <span class="lab">Definition 5.1 <em>densities</em></span>
+        <p>Let $\mathcal P_K$ be the set of all nonzero prime <em>ideals</em> $\fp\subset\OK$ (the "primes of $K$" from the conventions in §0; $\fp$ is a Fraktur letter p). So $\mathcal P_K$ is a set whose elements are ideals, and a subset $S\subseteq\mathcal P_K$ is a collection of prime ideals, such as "all $\fp$ that split completely in $L$". Writing $\fp\in S$ means that the ideal $\fp$ is one of the members of $S$. Over $K=\QQ$ the prime ideals are $(2),(3),(5),\dots$, so $\mathcal P_\QQ$ is effectively the set of prime numbers. To measure the size of a prime we use its norm $\Nm\fp=|\OK/\fp|$ (Definition 2.4): the number of elements of its residue field, a power $p^f$ of the rational prime $p$ below $\fp$. Over $K=\QQ$ this is just $\Nm(p)=p$. For each $x$ there are only finitely many primes with $\Nm\fp\le x$, so we can count them.</p>
+        <p>The <dfn>natural density</dfn> of $S$ is</p>
+        $$d(S)=\lim_{x\to\infty}\frac{\#\{\fp\in S:\Nm\fp\le x\}}{\#\{\fp:\Nm\fp\le x\}}.$$
+        <p>Here $x$ is a real cutoff: count the primes in $S$ of norm at most $x$, divide by the count of all primes of norm at most $x$, and let the cutoff grow. Over $\QQ$ with $S=\{p\equiv1 \bmod 4\}$, this is the share of primes up to $x$ that are $1$ mod $4$, which tends to $\tfrac12$.</p>
+        <p>The <dfn>Dirichlet density</dfn> replaces the hard cutoff with a weighting: every prime counts, but $\fp$ gets weight $\Nm\fp^{-s}$ for a real $s&gt;1$, so large primes count less. As $s\to1^+$ the weights approach $1/\Nm\fp$, the sums blow up, and their ratio can settle down:</p>
+        $$\delta(S)=\lim_{s\to1^+}\frac{\sum_{\fp\in S}\Nm\fp^{-s}}{\sum_{\fp}\Nm\fp^{-s}}=\lim_{s\to1^+}\frac{\sum_{\fp\in S}\Nm\fp^{-s}}{\log\frac1{s-1}}.$$
+        <p>The variable $s$ plays the role that $x$ played above; there is no $x$ in this formula. Both densities are defined only when the limit exists. (The second equality is Lemma 6.3 below.)</p>
+      </div>
+      <p>Dirichlet density is the analyst's density: it is defined so that it can be computed from the behaviour of functions near $s=1$. If $S$ has a natural density then it has a Dirichlet density with the same value, but not conversely. Finite sets have density $0$, so ramified primes never matter.</p>
+
+      <div class="env thm main">
+        <span class="lab">Theorem 5.2 <em>Chebotarev, 1922</em></span>
+        <p class="stmt">Let $L/K$ be a Galois extension of number fields with group $G$, and let $C\subseteq G$ be a conjugacy class. Then the set</p>
+        $$S_C=\{\fp\in\mathcal P_K:\ \fp \text{ unramified in } L,\ \Frob_\fp=C\}$$
+        <p class="stmt">has Dirichlet density, and in fact natural density, equal to $|C|/|G|$.</p>
+      </div>
+
+      <p>Equivalently: pick a random prime $\fp$, then a random prime $\fP$ above it. The element $\Frob_\fP$ is a uniformly random element of $G$. The class $C$ is hit with probability $|C|/|G|$ simply because it contains $|C|$ elements.</p>
+
+      <div class="lab-demo" id="demo">
+        <h4>Live check · $x^3-2$ over the primes up to $X$</h4>
+        <div class="ctrl">
+          <label for="xrange">Bound $X$</label>
+          <input type="range" id="xrange" min="0" max="1000" value="620" aria-describedby="xout">
+          <output id="xout" for="xrange">—</output>
+        </div>
+        <div class="bars" id="bars"></div>
+        <p class="legend-note">Bars show the observed share of primes $5\le p\le X$; the black tick is Chebotarev's prediction. Below: the first primes, labelled by how $x^3-2$ factors mod $p$.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <h3>Corollaries</h3>
+      <div class="env thm">
+        <span class="lab">Corollary 5.3 <em>Dirichlet's theorem on primes in progressions</em></span>
+        <p class="stmt">For $\gcd(a,m)=1$, the primes $p\equiv a\pmod m$ have density $1/\varphi(m)$. In particular there are infinitely many.</p>
+      </div>
+      <p>Apply Chebotarev to $\QQ(\zeta_m)/\QQ$. By Example 4.10, $\Frob_p=\sigma_p$, the group is abelian so classes are singletons, and $\{p:\Frob_p=\sigma_a\}=\{p\equiv a\}$.</p>
+
+      <div class="env thm">
+        <span class="lab">Corollary 5.4 <em>split primes</em></span>
+        <p class="stmt">The primes of $K$ that split completely in $L$ have density $1/[L:K]$. If $L/K$ is any finite extension (not necessarily Galois) with Galois closure $\tilde L$, the split primes have density $1/[\tilde L:K]$. A Galois extension $L/K$ is determined by its set of split primes, up to sets of density zero (Bauer).</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>The first claim is $C=\{1\}$. A prime splits completely in $L$ iff it does in the Galois closure (the conjugate fields $\sigma L$ all see the same behaviour, and the compositum of fields in which $\fp$ splits completely is again one).</p>
+        <p>For Bauer: if $L,L'$ are Galois with the same split primes, then $\fp$ splits completely in $LL'$ iff it does in both. So $1/[LL':K]=1/[L:K]=1/[L':K]$, forcing $L=LL'=L'$.</p>
+      </div></details>
+
+      <div class="env thm">
+        <span class="lab">Corollary 5.5 <em>Frobenius' theorem on factorisation patterns</em></span>
+        <p class="stmt">Let $f\in\ZZ[x]$ be monic and separable with Galois group $G$ acting on its $m$ roots. For a partition $\lambda$ of $m$, the density of primes $p$ such that $f\bmod p$ factors with degree pattern $\lambda$ equals the proportion of elements of $G$ with cycle type $\lambda$.</p>
+      </div>
+      <p>This is Proposition 4.9(b) combined with Chebotarev (the set of elements with a given cycle type is a union of conjugacy classes). Frobenius proved this weaker statement himself in 1880; it was his conjecture that individual classes are equidistributed which Chebotarev proved.</p>
+
+      <div class="env thm">
+        <span class="lab">Corollary 5.6</span>
+        <p class="stmt">If $f\in\ZZ[x]$ is irreducible of degree $m\ge2$, then $f$ has no root modulo $p$ for a set of primes of positive density (at least $1/|G|$).</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>$G$ acts transitively on the $m$ roots. By Burnside's lemma the average number of fixed points of an element of $G$ is the number of orbits, $1$. The identity has $m\ge2$ fixed points, so some element has fewer than $1$, i.e. none (Jordan's lemma). By Chebotarev, the primes whose Frobenius lies in the conjugacy class of such a derangement have positive density; by Proposition 4.9(b) $f$ has no linear factor mod those $p$.</p>
+      </div></details>
+      <div class="env rem">
+        <span class="lab">Remark 5.7</span>
+        <p>Irreducibility matters. $(x^2-2)(x^2-3)(x^2-6)$ has a root modulo every prime: if neither $2$ nor $3$ is a square mod $p$, their product $6$ is.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="chap" id="analysis" data-num="6" data-title="Zeta and L-functions">
+      <h2><span class="num">§6</span> Zeta and $L$-functions</h2>
+      <p class="intro">To count primes we use Euler's idea: encode them in a function whose pole at $s=1$ measures how many there are.</p>
+
+      <div class="env defn">
+        <span class="lab">Definition 6.1 <em>Dedekind zeta function</em></span>
+        <p>For $\operatorname{Re}s&gt;1$,</p>
+        $$\zeta_K(s)=\sum_{0\neq\fa\subseteq\OK}\frac1{\Nm\fa^{\,s}}=\prod_{\fp}\frac1{1-\Nm\fp^{-s}}.$$
+        <p>For $K=\QQ$ this is the Riemann zeta function.</p>
+      </div>
+      <details class="proof"><summary>Why the product formula holds</summary><div class="body">
+        <p>Expand each factor as a geometric series $\sum_k\Nm\fp^{-ks}$ and multiply out: by unique factorisation of ideals (Theorem 2.3) and multiplicativity of the norm (Proposition 2.5), each ideal $\fa$ appears exactly once. Absolute convergence for $\operatorname{Re}s&gt;1$: above each rational prime $p$ there are at most $n$ primes, each of norm $\ge p$, so the product is dominated by $\prod_p(1-p^{-\sigma})^{-n}=\zeta(\sigma)^n$.</p>
+      </div></details>
+
+      <div class="env thm">
+        <span class="lab">Theorem 6.2 <em>Dedekind, Hecke; class number formula</em></span>
+        <p class="stmt">$\zeta_K(s)$ extends meromorphically to $\CC$. Its only pole is a simple pole at $s=1$, with residue</p>
+        $$\Res_{s=1}\zeta_K(s)=\frac{2^{r_1}(2\pi)^{r_2}\,h_K\,R_K}{w_K\sqrt{|d_K|}}\;&gt;0,$$
+        <p class="stmt">where $r_1,r_2$ count real and complex places, $h_K$ is the class number, $R_K$ the regulator and $w_K$ the number of roots of unity in $K$.</p>
+      </div>
+      <details class="proof"><summary>Proof sketch (of the pole, which is all we need)</summary><div class="body">
+        <p>The key is a lattice-point count:</p>
+        $$\#\{\fa:\Nm\fa\le X\}=\kappa X+O\!\left(X^{1-1/n}\right),\qquad \kappa=\frac{2^{r_1}(2\pi)^{r_2}h_KR_K}{w_K\sqrt{|d_K|}}.$$
+        <p>Why: split the ideals by class. In a fixed class, ideals $\fa$ correspond (via $\fa=\alpha\fb^{-1}$ for a fixed $\fb$ in the inverse class) to elements $\alpha$ of the lattice $\fb\subset\RR^{r_1}\times\CC^{r_2}$ up to units. Choosing one representative per unit orbit means counting lattice points in a cone-shaped fundamental domain for the unit group, cut off at norm $\le X$. That region scales so its volume grows linearly in $X$; the volume involves the regulator (size of the unit lattice), and dividing by the covolume of $\fb$ brings in $\sqrt{|d_K|}$. Summing over $h_K$ classes gives $\kappa$.</p>
+        <p>Then, writing $a_m=\#\{\fa:\Nm\fa=m\}$, partial summation shows $\sum_m(a_m-\kappa)m^{-s}$ converges for $\operatorname{Re}s&gt;1-\tfrac1n$. So $\zeta_K(s)-\kappa\,\zeta(s)$ is holomorphic there, and $\zeta_K$ inherits the simple pole of $\zeta$, multiplied by $\kappa$.</p>
+        <p>Continuation to all of $\CC$ (Hecke) uses theta functions and Poisson summation, as in Riemann's second proof for $\zeta$. We don't need it.</p>
+      </div></details>
+
+      <div class="env thm">
+        <span class="lab">Lemma 6.3 <em>primes carry the pole</em></span>
+        <p class="stmt">As $s\to1^+$,</p>
+        $$\sum_{\fp}\Nm\fp^{-s}=\log\frac1{s-1}+O(1),$$
+        <p class="stmt">and the same holds if the sum is restricted to primes of degree one over $\QQ$ (those with $\Nm\fp=p$).</p>
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>Take logs of the Euler product:</p>
+        $$\log\zeta_K(s)=\sum_{\fp}\sum_{k\ge1}\frac{\Nm\fp^{-ks}}{k}=\sum_\fp\Nm\fp^{-s}+\underbrace{\sum_\fp\sum_{k\ge2}\frac{\Nm\fp^{-ks}}{k}}_{\text{bounded}}.$$
+        <p>The tail is bounded near $s=1$ because there are at most $n$ primes above $p$ and $\sum_p\sum_{k\ge2}p^{-k}&lt;\infty$. The left side is $\log\frac1{s-1}+O(1)$ by the simple pole. Primes of degree $\ge2$ have $\Nm\fp\ge p^2$, so they contribute $O(1)$ as well. All the mass sits on degree-one primes.</p>
+      </div></details>
+
+      <h3>Characters and $L$-functions</h3>
+      <p>Zeta counts <em>all</em> primes. To count primes in a subset we twist by characters, as Dirichlet did. Recall the basic tool: for a finite abelian group $A$ with character group $\hat A$,</p>
+      $$\frac1{|A|}\sum_{\chi\in\hat A}\overline{\chi(a)}\,\chi(b)=\begin{cases}1 &amp; a=b,\\ 0 &amp; a\neq b.\end{cases}\qquad(\text{orthogonality})$$
+      <p>So the indicator function of a single element is a linear combination of characters. Dirichlet applied this to $A=(\ZZ/m)^\times$. The number field version needs the right finite abelian groups attached to $K$.</p>
+
+      <div class="env defn">
+        <span class="lab">Definition 6.4 <em>moduli and ray class groups</em></span>
+        <p>A <dfn>modulus</dfn> $\fm$ of $K$ is a formal product of a nonzero ideal $\fm_0$ and a set $\fm_\infty$ of real embeddings. Let $I_K^\fm$ be the group of fractional ideals coprime to $\fm_0$, and $P_{K,1}^\fm$ the subgroup of principal ideals $(\alpha)$ with $\alpha\equiv1\bmod^\times\fm_0$ and $\sigma(\alpha)&gt;0$ for $\sigma\in\fm_\infty$. The <dfn>ray class group</dfn> is</p>
+        $$\Cl_\fm=I_K^\fm/P_{K,1}^\fm.$$
+        <p>It is finite: it is an extension of the ordinary class group by a quotient of $(\OK/\fm_0)^\times\times\{\pm1\}^{|\fm_\infty|}$.</p>
+      </div>
+      <div class="env ex">
+        <span class="lab">Example 6.5</span>
+        <p>For $K=\QQ$ and $\fm=m\infty$: every fractional ideal coprime to $m$ is $(r)$ for exactly one positive rational $r$, and the condition "$\equiv1$ mod $m$ and positive" leaves exactly the residue mod $m$. So $\Cl_{m\infty}\cong(\ZZ/m)^\times$, Dirichlet's group. Without the infinite place, $\Cl_m\cong(\ZZ/m)^\times/\{\pm1\}$.</p>
+      </div>
+
+      <div class="env defn">
+        <span class="lab">Definition 6.6 <em>Hecke $L$-functions</em></span>
+        <p>For a character $\chi:\Cl_\fm\to\CC^\times$ (viewed as a function on ideals coprime to $\fm$),</p>
+        $$L(s,\chi)=\sum_{(\fa,\fm)=1}\frac{\chi(\fa)}{\Nm\fa^{\,s}}=\prod_{\fp\nmid\fm}\frac1{1-\chi(\fp)\Nm\fp^{-s}},\qquad\operatorname{Re}s&gt;1.$$
+      </div>
+
+      <div class="env thm">
+        <span class="lab">Theorem 6.7 <em>Hecke</em></span>
+        <p class="stmt">If $\chi\neq1$, then $L(s,\chi)$ extends to an entire function of $s$. In particular it is holomorphic at $s=1$.</p>
+      </div>
+      <details class="proof"><summary>Idea</summary><div class="body">
+        <p>The near-$s=1$ part has the same flavour as Theorem 6.2. Group ideals by ray class: each class has asymptotically the same number $\kappa_\fm X$ of ideals of norm $\le X$ (the lattice-point count doesn't care which class it is in). So $\sum_{\Nm\fa\le X}\chi(\fa)=\kappa_\fm X\sum_{c\in\Cl_\fm}\chi(c)+O(X^{1-1/n})=O(X^{1-1/n})$, because a nontrivial character sums to zero over the group. The main term, which produced the pole of $\zeta_K$, cancels. Partial summation then makes $L(s,\chi)$ holomorphic for $\operatorname{Re}s&gt;1-\tfrac1n$. Full continuation and the functional equation come from Hecke's theta functions.</p>
+      </div></details>
+
+      <p>The remaining fact we need, $L(1,\chi)\neq0$, will come for free once we connect these $L$-functions to Galois groups. That connection is class field theory.</p>
+    </section>
+
+    <!-- 7 -->
+    <section class="chap" id="cft" data-num="7" data-title="Input from class field theory">
+      <h2><span class="num">§7</span> Input from class field theory</h2>
+      <p class="intro">For abelian extensions, the Frobenius of $\fp$ depends only on the class of $\fp$ in a ray class group. This is the one deep theorem the proof uses.</p>
+
+      <p>Let $L/K$ be abelian with group $G$, and let $S$ be the set of ramified primes. Since Frobenius elements are honest elements in the abelian case, we can extend multiplicatively to the <dfn>Artin map</dfn></p>
+      $$\psi_{L/K}:I_K^S\longrightarrow G,\qquad\prod\fp^{a_\fp}\longmapsto\prod\Frob_\fp^{\,a_\fp},$$
+      <p>on fractional ideals coprime to the ramified primes.</p>
+
+      <div class="env ex">
+        <span class="lab">Example 7.1 <em>quadratic reciprocity is the prototype</em></span>
+        <p>For $L=\QQ(\sqrt d)$, $G=\{\pm1\}$ and for odd $p\nmid d$, $\Frob_p=\left(\tfrac dp\right)$, the Legendre symbol: $p$ splits iff $d$ is a square mod $p$ (Dedekind–Kummer). On its face this depends on $p$ in a complicated way. Quadratic reciprocity says it depends only on $p$ modulo $4|d|$. In the language above, the Artin map factors through $(\ZZ/4|d|)^\times$, a ray class group of $\QQ$. Example 3.5 ($d=-1$, behaviour depends on $p$ mod $4$) is the simplest instance.</p>
+      </div>
+
+      <div class="env thm">
+        <span class="lab">Theorem 7.2 <em>Artin reciprocity, 1927</em></span>
+        <p class="stmt">Let $L/K$ be abelian. There is a modulus $\fm$, divisible exactly by the ramified primes (the minimal one is the conductor), such that the Artin map is surjective on $I_K^\fm$ and its kernel contains $P_{K,1}^\fm$. Explicitly,</p>
+        $$\ker\psi_{L/K}=P_{K,1}^\fm\cdot\Nm_{L/K}(I_L^\fm),\qquad G\;\cong\;\Cl_\fm\big/\text{(image of norms)}.$$
+      </div>
+      <p>For us the important consequence is the factorisation: <em>$\Frob_\fp$ depends only on the class of $\fp$ in $\Cl_\fm$.</em> So for every character $\chi$ of $G$, the function $\fp\mapsto\chi(\Frob_\fp)$ is a Hecke character of $\Cl_\fm$, and</p>
+      $$L(s,\chi):=\prod_{\fp\notin S}\frac1{1-\chi(\Frob_\fp)\Nm\fp^{-s}}$$
+      <p>is a Hecke $L$-function (up to finitely many Euler factors). Therefore Theorem 6.7 applies: for $\chi\neq1$, $L(s,\chi)$ is holomorphic at $s=1$. For cyclotomic fields over $\QQ$ the theorem is exactly Example 4.10 combined with Example 6.5; nothing deep is needed there, which is why Dirichlet could do his theorem in 1837.</p>
+
+      <div class="env thm">
+        <span class="lab">Proposition 7.3 <em>zeta factorises</em></span>
+        <p class="stmt">For $L/K$ abelian with group $G$, up to finitely many Euler factors,</p>
+        $$\zeta_L(s)=\prod_{\chi\in\hat G}L(s,\chi)=\zeta_K(s)\prod_{\chi\neq1}L(s,\chi).$$
+      </div>
+      <details class="proof"><summary>Proof sketch</summary><div class="body">
+        <p>Compare the Euler factors at an unramified $\fp$ with $\fp\OL=\fP_1\cdots\fP_g$, each of residue degree $f$, $fg=|G|$. Write $T=\Nm\fp^{-s}$.</p>
+        <p>Left side: $\prod_i(1-\Nm\fP_i^{-s})^{-1}=(1-T^f)^{-g}$.</p>
+        <p>Right side: $\Frob_\fp$ has order $f$, so as $\chi$ runs over $\hat G$, $\chi(\Frob_\fp)$ runs over the $f$-th roots of unity, each exactly $g$ times (restriction $\hat G\to\widehat{\langle\Frob_\fp\rangle}$ is surjective with fibres of size $g$). Using $\prod_{\zeta^f=1}(1-\zeta T)=1-T^f$:</p>
+        $$\prod_\chi\bigl(1-\chi(\Frob_\fp)T\bigr)^{-1}=(1-T^f)^{-g}.$$
+        <p>The finitely many ramified factors are holomorphic and nonzero near $s=1$, so they never matter.</p>
+      </div></details>
+
+      <div class="env thm">
+        <span class="lab">Corollary 7.4 <em>non-vanishing</em></span>
+        <p class="stmt">For every nontrivial character $\chi$ of $G=\Gal(L/K)$, $L(1,\chi)\neq0$.</p>
+      </div>
+      <details class="proof"><summary>Proof</summary><div class="body">
+        <p>Both $\zeta_L$ and $\zeta_K$ have a simple pole at $s=1$ (Theorem 6.2). So</p>
+        $$\prod_{\chi\neq1}L(s,\chi)=\frac{\zeta_L(s)}{\zeta_K(s)}\cdot(\text{finitely many harmless factors})$$
+        <p>is holomorphic at $s=1$ with nonzero value (the ratio of the residues). Each factor on the left is holomorphic at $s=1$ (Theorem 6.7). If one of them vanished at $s=1$, none of the others could compensate with a pole, so the product would vanish. Hence none vanishes.</p>
+        <p>This is the elegant version of the hardest step in Dirichlet's original proof, where $L(1,\chi)\neq0$ for real $\chi$ required a separate argument.</p>
+      </div></details>
+    </section>
+
+    <!-- 8 -->
+    <section class="chap" id="proof" data-num="8" data-title="Proof of Chebotarev">
+      <h2><span class="num">§8</span> Proof of Chebotarev</h2>
+      <p class="intro">Two steps. For abelian groups, Dirichlet's argument goes through verbatim. For a general group, look at one element $\sigma$ at a time: it generates a cyclic, hence abelian, subgroup, and we transport the count from that subgroup back to $G$.</p>
+      <p>We prove the Dirichlet density version. Throughout, $f(s)\sim g(s)$ means $f(s)=g(s)+O(1)$ as $s\to1^+$, and we drop the finitely many ramified primes without comment.</p>
+
+      <h3>Step 1: the abelian case</h3>
+      <div class="env thm">
+        <span class="lab">Theorem 8.1</span>
+        <p class="stmt">Let $L/K$ be abelian with group $G$ and let $\sigma\in G$. Then</p>
+        $$\sum_{\fp:\ \Frob_\fp=\sigma}\Nm\fp^{-s}\;\sim\;\frac1{|G|}\log\frac1{s-1}.$$
+      </div>
+      <details class="proof"><summary>Proof</summary><div class="body">
+        <p>By orthogonality, the indicator of $\Frob_\fp=\sigma$ is $\frac1{|G|}\sum_\chi\overline{\chi(\sigma)}\chi(\Frob_\fp)$. Hence</p>
+        $$\sum_{\Frob_\fp=\sigma}\Nm\fp^{-s}=\frac1{|G|}\sum_{\chi\in\hat G}\overline{\chi(\sigma)}\sum_\fp\chi(\Frob_\fp)\Nm\fp^{-s}.$$
+        <p>Exactly as in Lemma 6.3, taking the logarithm of the Euler product gives</p>
+        $$\sum_\fp\chi(\Frob_\fp)\Nm\fp^{-s}\sim\log L(s,\chi).$$
+        <ul>
+          <li>For $\chi=1$: $L(s,1)$ is $\zeta_K$ (up to finitely many factors), so this is $\log\frac1{s-1}+O(1)$.</li>
+          <li>For $\chi\neq1$: $L(s,\chi)$ is holomorphic at $s=1$ (Theorem 6.7, via reciprocity) and $L(1,\chi)\neq0$ (Corollary 7.4). So $\log L(s,\chi)$ stays bounded as $s\to1^+$.</li>
+        </ul>
+        <p>Only the trivial character survives, with coefficient $\overline{\chi(\sigma)}=1$:</p>
+        $$\sum_{\Frob_\fp=\sigma}\Nm\fp^{-s}=\frac1{|G|}\log\frac1{s-1}+O(1).$$
+        <p>The intuition: the trivial character "sees" all primes and has a pole; every other character oscillates in a balanced way, and its $L$-function is tame at $s=1$. The oscillating parts average out, leaving an equal share for each element.</p>
+      </div></details>
+
+      <h3>Step 2: counting Frobenius elements upstairs</h3>
+      <p>Fix $\sigma\in G$ of order $m$, its class $C$, its centraliser $Z(\sigma)$, and let</p>
+      $$H=\langle\sigma\rangle,\qquad M=L^{H}\ \ (\text{the fixed field}),\qquad\text{so } L/M \text{ is cyclic with group } H.$$
+
+      <div class="tower" aria-label="Field tower K ⊂ M ⊂ L with primes">
+        <div class="hd">field</div><div class="hd">prime</div><div class="hd">residue degree</div>
+        <div class="node">$L$</div><div class="node">$\fP$</div><div class="side"></div>
+        <div class="edge">cyclic, group $H=\langle\sigma\rangle$</div><div class="edge">only prime over $\fQ$</div><div class="side">$f(\fP|\fQ)=m$</div>
+        <div class="node">$M=L^{H}$</div><div class="node">$\fQ$</div><div class="side"></div>
+        <div class="edge">not Galois in general</div><div class="edge">$\Nm\fQ=\Nm\fp$</div><div class="side">$f(\fQ|\fp)=1$</div>
+        <div class="node">$K$</div><div class="node">$\fp$</div><div class="side"></div>
+      </div>
+
+      <div class="env thm">
+        <span class="lab">Lemma 8.2 <em>the transfer</em></span>
+        <p class="stmt">Let $\fp$ be a prime of $K$, unramified in $L$. Then the primes $\fQ$ of $M$ above $\fp$ with</p>
+        $$f(\fQ|\fp)=1\quad\text{and}\quad\Frob_{L/M}(\fQ)=\sigma$$
+        <p class="stmt">exist only if $\Frob_\fp=C$, and in that case there are exactly $|Z(\sigma)|/m$ of them.</p>
+      </div>
+      <details class="proof"><summary>Proof</summary><div class="body">
+        <p><strong>Counting upstairs.</strong> Suppose $\Frob_\fp=C$. The Frobenius of any $\fP\mid\fp$ has order $f$, and all are conjugate to $\sigma$, so $f=m$ and there are $g=|G|/m$ primes above $\fp$. The map $\fP\mapsto\Frob_\fP$ is $G$-equivariant (Proposition 4.6) from a transitive $G$-set onto the class $C$, so all fibres have the same size:</p>
+        $$\#\{\fP\mid\fp:\Frob_\fP=\sigma\}=\frac{g}{|C|}=\frac{|G|/m}{|G|/|Z(\sigma)|}=\frac{|Z(\sigma)|}{m}.$$
+        <p><strong>From $\fP$ to $\fQ$.</strong> Take $\fP$ with $\Frob_\fP=\sigma$ and put $\fQ=\fP\cap M$. The decomposition group of $\fP$ in $L/M$ is $D_\fP\cap H=H$, since $D_\fP=\langle\sigma\rangle=H$. So in $L/M$, $\fQ$ has a single prime above it, $\fP$, with $f(\fP|\fQ)=|H|=m$. By multiplicativity of residue degrees $f(\fQ|\fp)=m/m=1$, and by Proposition 4.8(b), $\Frob_{L/M}(\fQ)=\sigma^{1}=\sigma$.</p>
+        <p><strong>From $\fQ$ back to $\fP$.</strong> Conversely let $\fQ$ satisfy the two conditions and let $\fP\mid\fQ$. By Proposition 4.8(b) with exponent $f(\fQ|\fp)=1$, $\Frob_{L/K}(\fP)=\Frob_{L/M}(\fP)=\sigma$. In particular $\Frob_\fp=C$.</p>
+        <p>These two maps are inverse to each other (each such $\fQ$ has a unique $\fP$ above it), giving a bijection between the $\fP$ counted in the first paragraph and the $\fQ$ in the statement.</p>
+      </div></details>
+      <p>The lemma converts a question about a nonabelian group $G$ into a question about the abelian extension $L/M$, at the cost of a known multiplicity $|Z(\sigma)|/m$.</p>
+
+      <h3>Step 3: the general case</h3>
+      <div class="env thm">
+        <span class="lab">Theorem 8.3 <em>Chebotarev, Dirichlet density version</em></span>
+        <p class="stmt">$\displaystyle\sum_{\fp:\ \Frob_\fp=C}\Nm\fp^{-s}\;\sim\;\frac{|C|}{|G|}\log\frac1{s-1}.$</p>
+      </div>
+      <details class="proof"><summary>Proof</summary><div class="body">
+        <p>Apply Step 1 to the abelian (cyclic) extension $L/M$ with group $H$, $|H|=m$:</p>
+        $$\sum_{\fQ:\ \Frob_{L/M}(\fQ)=\sigma}\Nm\fQ^{-s}\;\sim\;\frac1m\log\frac1{s-1}.$$
+        <p>Throw away the $\fQ$ with $f(\fQ|\fp)\ge2$: they have $\Nm\fQ\ge p^2$ and there are boundedly many above each $p$, so they contribute $O(1)$, exactly as in Lemma 6.3. What remains is the set counted in Lemma 8.2, and each of those $\fQ$ has $\Nm\fQ=\Nm\fp$. Grouping by $\fp$:</p>
+        $$\sum_{\substack{\fQ:\ f(\fQ|\fp)=1\\ \Frob_{L/M}(\fQ)=\sigma}}\Nm\fQ^{-s}=\frac{|Z(\sigma)|}{m}\sum_{\fp:\ \Frob_\fp=C}\Nm\fp^{-s}.$$
+        <p>Combining the two displays:</p>
+        $$\frac{|Z(\sigma)|}{m}\sum_{\Frob_\fp=C}\Nm\fp^{-s}\;\sim\;\frac1m\log\frac1{s-1}\quad\Longrightarrow\quad\sum_{\Frob_\fp=C}\Nm\fp^{-s}\;\sim\;\frac{1}{|Z(\sigma)|}\log\frac1{s-1}=\frac{|C|}{|G|}\log\frac1{s-1},$$
+        <p>using $|C|=|G|/|Z(\sigma)|$ (orbit-stabiliser for conjugation). Dividing by $\log\frac1{s-1}$ and letting $s\to1^+$ gives $\delta(S_C)=|C|/|G|$.</p>
+      </div></details>
+
+      <p>Look at where the factor $|C|/|G|$ came from. Step 1 gives each element of $H$ the share $1/m$ of the primes of $M$. Lemma 8.2 says each prime of $K$ with Frobenius class $C$ is counted $|Z(\sigma)|/m$ times among those. The $m$'s cancel, leaving $1/|Z(\sigma)|=|C|/|G|$. Nothing about the group structure was needed beyond the cyclic subgroup $\langle\sigma\rangle$ and the centraliser.</p>
+
+      <h3>Remarks</h3>
+      <div class="env rem">
+        <span class="lab">Remark 8.4 <em>natural density</em></span>
+        <p>The same skeleton gives natural density if Step 1 is upgraded: one needs $L(s,\chi)\neq0$ on the whole line $\operatorname{Re}s=1$ (not just at $s=1$), plus a Tauberian theorem (Wiener–Ikehara), exactly as in the proof of the prime number theorem. Hecke's theory supplies the non-vanishing by the same 3–4–1 type argument as for $\zeta$.</p>
+      </div>
+      <div class="env rem">
+        <span class="lab">Remark 8.5 <em>the route via Artin $L$-functions</em></span>
+        <p>One can avoid the reduction to cyclic subgroups. The indicator of $C$ is a class function on $G$, so it is a combination of irreducible characters $\chi_\rho$, and one forms Artin $L$-functions $L(s,\rho)$. Brauer's induction theorem writes each $L(s,\rho)$ as a product of integer powers of Hecke $L$-functions, which shows $L(s,\rho)$ is holomorphic and nonzero at $s=1$ for $\rho\neq1$. The same orthogonality argument as in Step 1 then gives Chebotarev. (Whether $L(s,\rho)$ is entire is Artin's conjecture, still open; fortunately only $s=1$ matters here.)</p>
+      </div>
+      <div class="env rem">
+        <span class="lab">Remark 8.6 <em>history</em></span>
+        <p>Frobenius conjectured the theorem in 1880 and proved the weaker version in Corollary 5.5 (published 1896). Chebotarev proved it in 1922, published in 1926, without class field theory: his trick was to adjoin suitable roots of unity to a cyclic extension so that the problem reduces to a cyclotomic one, where Dirichlet's methods apply. Artin then used Chebotarev's idea to prove his reciprocity law in 1927. The short proof above, assuming reciprocity and reducing to cyclic subextensions, is due to Deuring (1935). So historically the logic ran in the opposite direction from these notes.</p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="chap" id="beyond" data-num="9" data-title="Beyond">
+      <h2><span class="num">§9</span> Beyond</h2>
+      <ul>
+        <li><strong>Effective Chebotarev.</strong> Lagarias and Odlyzko (1977) gave explicit error terms: unconditionally for $x$ large compared to $d_L$, and under the generalised Riemann hypothesis with an error of size roughly $\sqrt{x}\,\log\bigl(d_L\,x^{[L:\QQ]}\bigr)$. This yields bounds on the least prime with a given Frobenius.</li>
+        <li><strong>Function fields.</strong> For extensions of function fields over $\FF_q$ the analogue holds with a very sharp error term, because the Riemann hypothesis for curves (Weil) is a theorem.</li>
+        <li><strong>Infinite extensions.</strong> For an infinite Galois extension with compact Galois group (for example the field generated by the torsion points of an elliptic curve), Chebotarev says Frobenius elements are equidistributed with respect to Haar measure. This is the starting point of Serre's work on Galois images and the template for the Sato–Tate conjecture.</li>
+        <li><strong>Algorithms.</strong> Corollary 5.5 is how computer algebra systems guess Galois groups: factor $f$ mod many primes and compare the frequencies of factorisation patterns with the cycle-type statistics of candidate groups.</li>
+      </ul>
+
+      <h3>Further reading</h3>
+      <ul class="reading">
+        <li>D. A. Marcus, <em>Number Fields</em>. The gentlest route through §1–§4, with excellent exercises.</li>
+        <li>J. Neukirch, <em>Algebraic Number Theory</em>, Ch. I, VI, VII. Class field theory and the proof of Chebotarev (VII §13).</li>
+        <li>P. Stevenhagen and H. W. Lenstra, "Chebotarëv and his density theorem", <em>Math. Intelligencer</em> 18 (1996). History, and an exposition of Chebotarev's original argument.</li>
+        <li>G. J. Janusz, <em>Algebraic Number Fields</em>. Densities and class field theory from the analytic side.</li>
+      </ul>
+    </section>
+
+    <footer>Notes on Chebotarev's density theorem. Proofs are sketches aimed at the shape of the argument; consult the references for full rigour.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  // Build the contents list from the sections
+  var secs = document.querySelectorAll('section.chap');
+  function build(navId) {
+    var nav = document.getElementById(navId);
+    if (!nav) return;
+    var h = document.createElement('h2'); h.textContent = 'Contents'; nav.appendChild(h);
+    var ol = document.createElement('ol');
+    secs.forEach(function (s) {
+      var li = document.createElement('li');
+      var a = document.createElement('a'); a.href = '#' + s.id;
+      var n = document.createElement('span'); n.textContent = '§' + s.dataset.num;
+      var t = document.createElement('span'); t.textContent = s.dataset.title;
+      a.appendChild(n); a.appendChild(t); li.appendChild(a); ol.appendChild(li);
+    });
+    nav.appendChild(ol);
+    var tools = document.createElement('div'); tools.className = 'toc-tools';
+    var b1 = document.createElement('button'); b1.className = 'btn'; b1.type = 'button'; b1.textContent = 'Open all proofs';
+    var b2 = document.createElement('button'); b2.className = 'btn'; b2.type = 'button'; b2.textContent = 'Close all proofs';
+    b1.addEventListener('click', function () { document.querySelectorAll('details.proof').forEach(function (d) { d.open = true; }); });
+    b2.addEventListener('click', function () { document.querySelectorAll('details.proof').forEach(function (d) { d.open = false; }); });
+    tools.appendChild(b1); tools.appendChild(b2); nav.appendChild(tools);
+  }
+  build('toc-desktop'); build('toc-mobile');
+  document.querySelectorAll('#toc-mobile a').forEach(function (a) {
+    a.addEventListener('click', function () { var d = document.querySelector('details.toc-mobile'); if (d) d.open = false; });
+  });
+
+  // Live check for x^3 - 2
+  var MAXX = 2000000;
+  var comp = new Uint8Array(MAXX + 1);
+  for (var i = 2; i * i <= MAXX; i++) if (!comp[i]) for (var j = i * i; j <= MAXX; j += i) comp[j] = 1;
+  function powmod(b, e, m) { var r = 1; b %= m; while (e > 0) { if (e & 1) r = (r * b) % m; b = (b * b) % m; e = Math.floor(e / 2); } return r; }
+  var primes = [], cls = [];
+  for (var p = 5; p <= MAXX; p++) {
+    if (comp[p]) continue;
+    var c = (p % 3 === 2) ? 1 : (powmod(2, (p - 1) / 3, p) === 1 ? 0 : 2);
+    primes.push(p); cls.push(c);
+  }
+  var pre = [new Int32Array(primes.length + 1), new Int32Array(primes.length + 1), new Int32Array(primes.length + 1)];
+  for (var k = 0; k < primes.length; k++) for (var q = 0; q < 3; q++) pre[q][k + 1] = pre[q][k] + (cls[k] === q ? 1 : 0);
+
+  var info = [
+    { key: 'id', name: 'Splits completely', sub: '1+1+1 · Frobenius = identity', pred: 1 / 6, predTxt: '1/6' },
+    { key: 'tr', name: 'One linear factor', sub: '1+2 · Frobenius = transposition', pred: 1 / 2, predTxt: '1/2' },
+    { key: 'cy', name: 'Irreducible', sub: '3 · Frobenius = 3-cycle', pred: 1 / 3, predTxt: '1/3' }
+  ];
+  var bars = document.getElementById('bars');
+  var rows = info.map(function (it) {
+    var row = document.createElement('div'); row.className = 'bar-row';
+    row.innerHTML = '<div class="bar-top"><span><strong class="k-' + it.key + '">' + it.name + '</strong> <span style="color:var(--muted)">· ' + it.sub + '</span></span><span class="stat"></span></div>' +
+      '<div class="track"><div class="fill bg-' + it.key + '"></div><div class="mark" style="left:calc(' + (it.pred * 100) + '% - 1px)"></div></div>';
+    bars.appendChild(row);
+    return { stat: row.querySelector('.stat'), fill: row.querySelector('.fill'), it: it };
+  });
+  var range = document.getElementById('xrange'), out = document.getElementById('xout');
+  var LMIN = 1.3, LMAX = Math.log10(MAXX);
+  function upperIdx(x) { var lo = 0, hi = primes.length; while (lo < hi) { var mid = (lo + hi) >> 1; if (primes[mid] <= x) lo = mid + 1; else hi = mid; } return lo; }
+  function update() {
+    var x = Math.round(Math.pow(10, LMIN + (LMAX - LMIN) * (+range.value) / 1000));
+    var n = upperIdx(x);
+    out.textContent = 'X = ' + x.toLocaleString('en-US') + ' · ' + n.toLocaleString('en-US') + ' primes';
+    rows.forEach(function (r, q) {
+      var cnt = pre[q][n], frac = n ? cnt / n : 0;
+      r.fill.style.width = (frac * 100) + '%';
+      r.stat.textContent = cnt.toLocaleString('en-US') + ' · observed ' + frac.toFixed(4) + ' · predicted ' + r.it.predTxt + ' = ' + r.it.pred.toFixed(4);
+    });
+  }
+  range.addEventListener('input', update);
+  update();
+  var chips = document.getElementById('chips');
+  var pat = ['1+1+1', '1+2', '3'], keys = ['id', 'tr', 'cy'];
+  for (var t = 0; t < primes.length && primes[t] < 140; t++) {
+    var s = document.createElement('span'); s.className = 'chip k-' + keys[cls[t]];
+    s.textContent = primes[t] + ': ' + pat[cls[t]];
+    chips.appendChild(s);
+  }
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty Problems: Free Groups, Presentations, Free Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f4f6;--sheet:#fbfbfc;--ink:#1a202c;--muted:#5a6373;--rule:#d7dbe2;
+  --accent:#2f4597;--tint:#e8ebf6;--def:#19665f;--proof:#eceef2;
+  --display:"Young Serif",Georgia,serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --label:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#11141a;--sheet:#161a22;--ink:#e2e5eb;--muted:#9aa2b1;--rule:#2a303b;
+    --accent:#9fb1f3;--tint:#1c2236;--def:#6fc6bc;--proof:#1a1f29;}
+}
+[data-theme=dark]{--paper:#11141a;--sheet:#161a22;--ink:#e2e5eb;--muted:#9aa2b1;--rule:#2a303b;
+    --accent:#9fb1f3;--tint:#1c2236;--def:#6fc6bc;--proof:#1a1f29;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17.5px;line-height:1.62;font-optical-sizing:auto}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:56px;max-width:1160px;margin:0 auto;padding:0 28px 80px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:44px 0 24px;font-family:var(--label);font-size:.86rem}
+nav.toc .toc-h{text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;font-size:.76rem;margin-bottom:10px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:block;padding:5px 0 5px 10px;border-left:2px solid var(--rule);color:var(--muted);text-decoration:none}
+nav.toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+nav.toc a .n{display:inline-block;min-width:2.1em;color:var(--accent);font-weight:600}
+.toc-btns{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.toc-btns button{font-family:var(--label);font-size:.8rem;font-weight:500;letter-spacing:.04em;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:6px 10px;cursor:pointer;text-align:left}
+.toc-btns button:hover{border-color:var(--accent);color:var(--accent)}
+main{max-width:46rem;min-width:0;padding-top:44px}
+.eyebrow{font-family:var(--label);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:600;color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.08;margin:.35em 0 .5em;text-wrap:balance}
+.hero-formula{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0;margin:22px 0 18px;font-size:1.12rem}
+.lede{color:var(--muted);font-size:1.06rem;margin:0 0 8px}
+details.toc-mobile{display:none;margin:18px 0 0;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);font-family:var(--label);font-size:.9rem}
+details.toc-mobile summary{padding:10px 14px;cursor:pointer;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+details.toc-mobile ol{list-style:none;margin:0;padding:0 14px 12px}
+details.toc-mobile a{display:block;padding:6px 0;text-decoration:none}
+section.chap{margin-top:64px}
+h2{font-family:var(--display);font-weight:400;font-size:1.75rem;line-height:1.2;margin:0 0 .45em;padding-top:12px;border-top:1px solid var(--rule)}
+h2 .num{font-family:var(--label);font-weight:600;font-size:.95rem;letter-spacing:.08em;color:var(--accent);margin-right:.6em;vertical-align:.18em}
+p.intro{font-style:italic;color:var(--muted);margin:.2em 0 1.2em}
+p{margin:.7em 0}
+.env{margin:28px 0 0;padding:14px 18px 12px;border-radius:0 0 6px 6px}
+.env .lab{display:block;font-family:var(--label);text-transform:uppercase;letter-spacing:.09em;font-size:.8rem;font-weight:600;margin-bottom:4px}
+.env .lab em{text-transform:none;letter-spacing:.01em;font-style:italic;font-weight:500;font-family:var(--body);font-size:.98rem;margin-left:.35em}
+.env .lab .lvl{float:right;color:var(--muted);font-weight:500;letter-spacing:.14em}
+.env.thm{background:var(--tint);border-top:2px solid var(--accent)}
+.env.thm .lab{color:var(--accent)}
+.env.thm.main{padding:20px 22px 16px;font-size:1.03rem}
+.env.defn{padding-left:0;padding-right:0;border-top:1px solid var(--rule);border-radius:0}
+.env.defn .lab{color:var(--def)}
+dfn{font-style:normal;font-weight:600;color:var(--def)}
+.env.rem,.env.ex{padding-left:0;padding-right:0;border-top:1px dotted var(--muted);border-radius:0}
+.env.rem .lab,.env.ex .lab{color:var(--muted)}
+.env ol,.env ul{margin:.4em 0;padding-left:1.5em}
+.env ol.parts{list-style:none;padding-left:0;counter-reset:part}
+.env ol.parts>li{counter-increment:part;position:relative;padding-left:2em;margin:.35em 0}
+.env ol.parts>li::before{content:"(" counter(part,lower-alpha) ")";position:absolute;left:0;font-family:var(--label);font-weight:600;color:var(--accent);font-size:.92rem;top:.08em}
+details.proof{margin:10px 0 0}
+details.proof summary{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font-family:var(--label);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:4px 11px 4px 9px;background:var(--sheet)}
+details.proof summary::-webkit-details-marker{display:none}
+details.proof summary::before{content:"";width:0;height:0;border-left:6px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+details.proof[open] summary::before{transform:rotate(90deg)}
+details.proof summary:hover{color:var(--accent);border-color:var(--accent)}
+details.proof .body{background:var(--proof);border-radius:0 6px 6px 6px;padding:10px 18px 12px;margin-top:6px;font-size:.97em}
+details.proof.sol .body::after{content:"\220E";display:block;text-align:right;color:var(--muted)}
+.thm + details.proof{margin-top:0}
+.thm + details.proof summary{background:var(--tint);border-color:transparent;border-radius:0 0 4px 4px}
+.thm + details.proof[open] summary{color:var(--accent)}
+ol.steps{list-style:none;counter-reset:step;padding-left:0;margin:.5em 0}
+ol.steps>li{counter-increment:step;position:relative;padding-left:2.1em;margin:.5em 0}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:.1em;font-family:var(--label);font-weight:600;color:var(--accent);font-size:.9rem;border:1px solid var(--rule);border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center;line-height:1}
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.95em}
+th{font-family:var(--label);text-transform:uppercase;letter-spacing:.08em;font-size:.76rem;text-align:left;color:var(--muted);border-bottom:1px solid var(--rule);padding:6px 10px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:7px 10px 7px 0;vertical-align:top}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+@media (max-width:960px){
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 18px 60px}
+  nav.toc{display:none}
+  details.toc-mobile{display:block}
+  main{padding-top:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  details.proof summary::before{transition:none}
+}
+</style>
+<script>
+window.MathJax={
+  tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],
+    macros:{ZZ:'\\mathbb{Z}',QQ:'\\mathbb{Q}',RR:'\\mathbb{R}',CC:'\\mathbb{C}',
+      gen:['\\langle #1\\rangle',1],pres:['\\langle #1\\mid #2\\rangle',2],
+      PSL:'\\operatorname{PSL}',SL:'\\operatorname{SL}',GL:'\\operatorname{GL}',
+      Hom:'\\operatorname{Hom}',ab:'\\mathrm{ab}',inv:'^{-1}',
+      mat:['\\begin{pmatrix}#1&#2\\\\#3&#4\\end{pmatrix}',4]}},
+  svg:{fontCache:'global'}
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <div class="toc-h">Contents</div>
+  <ol id="toc-list"></ol>
+  <div class="toc-btns">
+    <button type="button" data-open="1">Open all hints</button>
+    <button type="button" data-open="0">Close all hints</button>
+  </div>
+</nav>
+<main>
+<header>
+  <div class="eyebrow">Algebra 1 · practice for the kolokvij</div>
+  <h1>Twenty problems on free groups, presentations and free products</h1>
+  <div class="hero-formula">$$\PSL_2(\ZZ)\;\cong\;\ZZ/2\ZZ * \ZZ/3\ZZ\;\cong\;\pres{a,b}{a^2=e,\ b^3=e}$$</div>
+  <p class="lede">Twenty problems in rising difficulty, built on the homework sheet. They end at the formula above: the group of Zadatak 12 is the modular group, and its commutator subgroup is free of rank 2.</p>
+  <details class="toc-mobile"><summary>Contents</summary><ol id="toc-mobile-list"></ol></details>
+</header>
+
+<section class="chap" id="start" data-num="0" data-title="Before you start">
+<h2><span class="num">§0</span> Before you start</h2>
+<p class="intro">What the sheet assumes, how it is graded, and the notation.</p>
+
+<p>The problems are grouped in four parts. Dots after a problem's name give its level: <strong>•</strong> warm-up, <strong>••</strong> routine once you know the theorem, <strong>•••</strong> needs an idea, <strong>••••</strong> a small project. Every problem has a collapsed hint or answer; the last three have full solution sketches. Try each one for a while before opening anything.</p>
+
+<div class="env rem"><span class="lab">Taken on trust</span>
+<p>The five theorems on your list (Hungerford I.9): the construction of $F(X)$ by reduced words (9.1), its universal property (9.2), von Dyck's theorem (9.5), the construction and normal form of the free product, and its universal property (9.6). You may also use Zadaci 1–12 from the homework sheet; a problem says so when it does.</p>
+</div>
+
+<div class="env rem"><span class="lab">Conventions</span>
+<ul>
+<li>$e$ is the identity; $F(X)$ is the free group on the set $X$; $F(a,b)$ means $F(\{a,b\})$. Permutations, maps and matrices compose from right to left, as on the sheet.</li>
+<li>A <em>reduced word</em> in $X$ is a finite string of letters $x^{\pm1}$, $x\in X$, in which no $x$ stands next to $x\inv$. Theorem 9.1: every element of $F(X)$ is given by exactly one reduced word. Its <em>length</em> is the number of letters.</li>
+<li id="def-normal-form">In a free product $A*B$, a <em>normal form</em> is a string $g_1g_2\cdots g_k$ in which every $g_i$ is a non-identity element of $A$ or of $B$ and neighbours come from different factors. The $g_i$ are called <em>syllables</em> and $k$ the <em>length</em>; the empty string ($k=0$) is allowed. What makes normal forms useful is the <a href="#thm-normal-form">normal form theorem</a> below.</li>
+<li>$[g,h]=ghg\inv h\inv$ is the commutator, and $[G,G]$ is the subgroup generated by all commutators.</li>
+<li>$\pres{X}{R}$ is the group presented by generators $X$ and relations $R$. A relation $u=v$ means the relator $uv\inv$.</li>
+</ul>
+</div>
+
+<div class="env thm" id="thm-normal-form"><span class="lab">Theorem <em>normal form theorem for free products</em></span>
+<p>Every element of $A*B$ is the product of the syllables of exactly one <a href="#def-normal-form">normal form</a>. The identity $e$ corresponds to the empty normal form.</p>
+</div>
+<p>This is item 4 on your list of theorems (Hungerford I.9, p. 68), and it is the free-product analogue of "every element of $F(X)$ is exactly one reduced word". You use it almost always in one direction: a non-empty normal form is never $e$, and two different normal forms are different elements.</p>
+<div class="env ex"><span class="lab">Example <em>how it is used</em></span>
+<p>In $\ZZ/2\ZZ*\ZZ/3\ZZ=\gen{a}*\gen{b}$ the string $a\cdot b\cdot a\cdot b^2$ is a normal form of length 4, so $abab^2\ne e$. The string $a\cdot b\cdot b\cdot a$ is not a normal form, because two neighbours come from the same factor; merging them gives the normal form $a\cdot b^2\cdot a$.</p>
+</div>
+</section>
+
+<section class="chap" id="words" data-num="1" data-title="Words and the universal property">
+<h2><span class="num">§1</span> Words and the universal property</h2>
+<p class="intro">Two tools do all the work in a free group: uniqueness of the reduced word, and the freedom to send the generators anywhere. Problems 1–6 train both.</p>
+
+<div class="env thm" id="p1"><span class="lab">Problem 1 <em>reducing words</em><span class="lvl">•</span></span>
+<p>In $F(a,b)$ let $u=ab^2a\inv$ and $v=ab\inv ab$. Find the reduced words of $uv$, $vu$, $u\inv v$ and $u^{100}$. Is $uv=vu$?</p>
+</div>
+<details class="proof"><summary>Answer</summary><div class="body">
+<p>$uv=abab$, $\;vu=ab\inv abab^2a\inv$, $\;u\inv v=ab^{-3}ab$, $\;u^{100}=ab^{200}a\inv$. The reduced words of $uv$ and $vu$ differ, so $uv\neq vu$ by uniqueness.</p>
+</div></details>
+
+<div class="env thm" id="p2"><span class="lab">Problem 2 <em>rank one against rank two</em><span class="lvl">•</span></span>
+<ol class="parts">
+<li>Prove that $F(\{x\})\cong\ZZ$.</li>
+<li>Let $|X|\ge 2$. Prove that the centre of $F(X)$ is trivial. In particular $F(X)$ is not abelian.</li>
+</ol>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>(b) Let $w\ne e$ be reduced with first letter $x_1^{\pm1}$. Choose a generator $y\ne x_1$. The word $yw$ is reduced and starts with $y$. What can the reduced word of $wy$ start with, and how long can it be?</p>
+</div></details>
+
+<div class="env thm" id="p3"><span class="lab">Problem 3 <em>counting homomorphisms</em><span class="lvl">•</span></span>
+<ol class="parts">
+<li>How many homomorphisms $F(a,b)\to S_3$ are there?</li>
+<li>How many of them are surjective?</li>
+<li>How many subgroups of index 2 does $F(a,b)$ have?</li>
+</ol>
+</div>
+<details class="proof"><summary>Answer</summary><div class="body">
+<p>(a) $36$: by the universal property a homomorphism is a free choice of the images of $a$ and $b$. (b) $18$: a pair fails to generate $S_3$ exactly when it lies in $A_3$ ($9$ pairs) or in one of the three subgroups of order 2 ($3\cdot 3+1=10$ pairs), and these two families share only $(e,e)$; so $36-(9+10-1)=18$. (c) $3$: a subgroup of index 2 is normal, hence the kernel of a surjection onto $\ZZ/2\ZZ$, and there are $2^2-1$ of those.</p>
+</div></details>
+
+<div class="env thm" id="p4"><span class="lab">Problem 4 <em>the rank is well defined</em><span class="lvl">••</span></span>
+<p>Let $X$ and $Y$ be finite sets with $F(X)\cong F(Y)$. Prove that $|X|=|Y|$.</p>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>Find a number that is the same for isomorphic groups and that you can compute from the universal property. Try $|\Hom(F(X),\ZZ/2\ZZ)|$.</p>
+</div></details>
+
+<div class="env thm" id="p5"><span class="lab">Problem 5 <em>which pairs are bases?</em><span class="lvl">••</span></span>
+<p>Work in $F=F(a,b)$.</p>
+<ol class="parts">
+<li>Prove that $F$ is free with basis $\{a,\,ab\}$.</li>
+<li>Prove that $H=\gen{ab,\,ba}$ is free with basis $\{ab,\,ba\}$, and that $H\ne F$.</li>
+</ol>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>(a) The universal property gives an endomorphism $\varphi$ of $F$ with $a\mapsto a$, $b\mapsto ab$. Write down its inverse. (b) Put the four words $(ab)^{\pm1},(ba)^{\pm1}$ next to each other in every order that is not a pair of inverses and watch what cancels. For $H\neq F$, find a homomorphism $F\to\ZZ/2\ZZ$ that kills $H$ but not $a$.</p>
+</div></details>
+
+<div class="env thm" id="p6"><span class="lab">Problem 6 <em>infinite rank inside rank two</em><span class="lvl">••</span></span>
+<p>In $F(a,b)$ put $c_n=b^nab^{-n}$ for $n\in\ZZ$. Prove that $\gen{c_n : n\in\ZZ}$ is free with basis $\{c_n : n\in\ZZ\}$. Conclude that $F(a,b)$ contains a free subgroup of rank $m$ for every $m\ge 1$, although by Problem 4 the groups $F_m$ are pairwise non-isomorphic.</p>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>Take a product $c_{n_1}^{\varepsilon_1}\cdots c_{n_k}^{\varepsilon_k}$ with no factor next to its inverse. Between the letters $a^{\varepsilon_i}$ and $a^{\varepsilon_{i+1}}$ stands $b^{\,n_{i+1}-n_i}$. If that power is trivial then $\varepsilon_i=\varepsilon_{i+1}$. So no letter $a^{\pm1}$ is ever cancelled.</p>
+</div></details>
+</section>
+
+<section class="chap" id="presentations" data-num="2" data-title="Presentations">
+<h2><span class="num">§2</span> Presentations</h2>
+<p class="intro">To identify $\pres{X}{R}$ with a known group $G$ you need two bounds: von Dyck gives a surjection onto $G$ (the group is at least as big as $G$), and juggling the relations shows it is no bigger. Problems 7–13 are variations on that pattern.</p>
+
+<div class="env thm" id="p7"><span class="lab">Problem 7 <em>free abelian of rank two</em><span class="lvl">•</span></span>
+<p>Prove that $\pres{a,b}{ab=ba}\cong\ZZ\times\ZZ$ and that $\pres{a,b}{a^m=e,\ b^n=e,\ ab=ba}\cong\ZZ/m\ZZ\times\ZZ/n\ZZ$ for $m,n\ge1$.</p>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>Von Dyck gives a surjection sending $a\mapsto(1,0)$, $b\mapsto(0,1)$. Using $ab=ba$, every element of the presented group equals some $a^ib^j$. Its image is $(i,j)$, so different pairs give different elements.</p>
+</div></details>
+
+<div class="env thm" id="p8"><span class="lab">Problem 8 <em>a group of order 20</em><span class="lvl">••</span></span>
+<p>Let $G=\pres{a,b}{a^5=e,\ b^4=e,\ bab\inv=a^2}$. Prove that $G$ is a non-abelian group of order 20.</p>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p><strong>Upper bound.</strong> The relation $ba=a^2b$ lets you push every $b$ to the right, so every element of $G$ can be written as $a^ib^j$ with $0\le i\lt 5$, $0\le j\lt 4$. Hence $|G|\le 20$.</p>
+<p><strong>Why that is not enough.</strong> The relations do not tell you that these 20 expressions are 20 <em>different</em> elements. They could collapse, as in Problem 9, where the whole group turns out to be trivial. To exclude that you need a concrete group $H$ of order 20, generated by two elements that satisfy the three relations. Von Dyck then gives a surjection $G\to H$, so $|G|\ge 20$.</p>
+<p><strong>Lower bound.</strong> Build $H$ out of permutations of the five-element set $\ZZ/5\ZZ$: let $\alpha$ be the permutation $x\mapsto x+1$ and $\beta$ the permutation $x\mapsto 2x$, and put $H=\gen{\alpha,\beta}$, a subgroup of the symmetric group on $\ZZ/5\ZZ$. Check that $\alpha^5=\mathrm{id}$, $\beta^4=\mathrm{id}$ and $\beta\alpha\beta\inv=\alpha^2$, and that $H$ consists of the 20 permutations $x\mapsto 2^jx+i$. Since $\alpha\beta\ne\beta\alpha$, the group $H$ is not abelian, and therefore neither is $G$.</p>
+</div></details>
+
+<div class="env thm" id="p9"><span class="lab">Problem 9 <em>a presentation of nothing</em><span class="lvl">••</span></span>
+<p>Prove that $\pres{a,b}{aba\inv=b^2,\ bab\inv=a^2}$ is the trivial group.</p>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>Compute the commutator $aba\inv b\inv$ twice, once from each relation, and compare.</p>
+</div></details>
+
+<div class="env thm" id="p10"><span class="lab">Problem 10 <em>the quaternion group, symmetrically</em><span class="lvl">••</span></span>
+<p>Prove that $\pres{a,b,c}{ab=c,\ bc=a,\ ca=b}\cong Q_8$. You may use Zadaci 4 and 5.</p>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>Eliminate $c$: the group is $\pres{a,b}{bab=a,\ aba=b}$. From these derive $a^2=b^2$ and then $a^4=e$, so the relations of Zadatak 5 hold. Now you have surjections in both directions between two groups, one of which is finite.</p>
+</div></details>
+
+<div class="env thm" id="p11"><span class="lab">Problem 11 <em>the infinite dihedral group</em><span class="lvl">••</span></span>
+<p>Let $G=\pres{a,b}{a^2=e,\ b^2=e}$.</p>
+<ol class="parts">
+<li>Prove that $ab$ has infinite order, without using the <a href="#thm-normal-form">normal form theorem</a>. (As in Zadatak 12, $G\cong\ZZ/2\ZZ*\ZZ/2\ZZ$, and the theorem would give the answer at once: $(ab)^n$ is a normal form of length $2n$. The exercise is to find a proof that needs no such theorem.)</li>
+<li>Prove that every element of $G$ is $(ab)^k$ or $(ab)^ka$ for exactly one $k\in\ZZ$, and that $\gen{ab}$ is a normal subgroup of index 2.</li>
+<li>Prove that $G\cong\pres{r,s}{s^2=e,\ srs=r\inv}$. Compare with Zadatak 3.</li>
+<li>Prove that $G$ contains no free subgroup of rank 2.</li>
+</ol>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>(a) Let $G$ act on $\ZZ$ by the reflections $\alpha(x)=-x$ and $\beta(x)=1-x$. What is $\alpha\beta$? (d) Every subgroup of $G$ has an abelian subgroup of index at most 2. A subgroup of index at most 2 in $F(u,v)$ contains $u^2$ and $v^2$.</p>
+</div></details>
+
+<div class="env thm" id="p12"><span class="lab">Problem 12 <em>two faces of one group</em><span class="lvl">•••</span></span>
+<p>Let $B=\pres{x,y}{xyx=yxy}$ and $T=\pres{a,b}{a^2=b^3}$.</p>
+<ol class="parts">
+<li>Prove that $B\cong T$.</li>
+<li>Prove that this group is infinite and non-abelian.</li>
+<li>Prove that $z=a^2$ is central in $T$ and that $T/\gen{z}\cong\pres{a,b}{a^2=e,\ b^3=e}$, the group of Zadatak 12.</li>
+</ol>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>(a) Try $a=xyx$, $b=xy$, and in the other direction $x=b\inv a$, $y=a\inv b^2$. Check with von Dyck that both assignments respect the relations, then that the two homomorphisms are inverse to each other on generators. (b) Map $B$ onto $S_3$ and onto $\ZZ$.</p>
+</div></details>
+
+<div class="env thm" id="p13"><span class="lab">Problem 13 <em>one more relation gives</em> $A_4$<span class="lvl">•••</span></span>
+<p>Prove that $\pres{a,b}{a^2=e,\ b^3=e,\ (ab)^3=e}\cong A_4$.</p>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>Put $a_i=b^iab^{-i}$ for $i=0,1,2$. Check that $(ab)^3=a_0a_1a_2b^3$. Deduce that $a_0$ and $a_1$ commute and that $V=\{e,a_0,a_1,a_0a_1\}$ is a normal subgroup with $G/V$ generated by the image of $b$. So $|G|\le 12$. For the other bound use $a\mapsto(1\,2)(3\,4)$, $b\mapsto(1\,2\,3)$.</p>
+</div></details>
+
+<div class="env rem"><span class="lab">Remark <em>what the exponent does</em></span>
+<p>Adding $(ab)^n=e$ to $\pres{a,b}{a^2,\ b^3}$ gives $S_3$ for $n=2$ (Zadatak 3), $A_4$ for $n=3$ (Problem 13), $S_4$ for $n=4$, $A_5$ for $n=5$, and an infinite group for $n\ge 6$. You are not asked to prove this. Problem 20 shows where the pattern comes from.</p>
+</div>
+</section>
+
+<section class="chap" id="free-products" data-num="3" data-title="Free products">
+<h2><span class="num">§3</span> Free products</h2>
+<p class="intro">In $A*B$ the normal form plays the role of the reduced word and the universal property says: a homomorphism out of $A*B$ is a pair of homomorphisms, one from $A$ and one from $B$. Problems 14–17 use these to answer structural questions.</p>
+
+<div class="env rem" id="rem-coproduct"><span class="lab">Remark <em>free product = coproduct of groups</em></span>
+<p>The universal property of $A*B$ (Hungerford 9.6) says: for every group $C$ and every pair of homomorphisms $f\colon A\to C$, $g\colon B\to C$ there is exactly one homomorphism $h\colon A*B\to C$ with $h\circ\iota_A=f$ and $h\circ\iota_B=g$, where $\iota_A,\iota_B$ are the inclusions of the factors. This is word for word the definition of a <em>coproduct</em> of $A$ and $B$ in the category of groups. So "free product" is the name of the coproduct of groups, and the construction by normal forms is the proof that it exists.</p>
+<p>The answer depends on the category. For abelian groups the coproduct is the direct sum $A\oplus B$, which is much smaller: $\ZZ*\ZZ\cong F(a,b)$ but $\ZZ\oplus\ZZ$ is abelian. For sets it is the disjoint union. Two problems below compare these: Problem 14 says that $F$ turns a disjoint union of sets into a free product of groups, and Problem 16 says that abelianization turns a free product into a direct sum.</p>
+</div>
+
+<div class="env thm" id="p14"><span class="lab">Problem 14 <em>free times free is free</em><span class="lvl">••</span></span>
+<p>Let $X$ and $Y$ be disjoint sets. Prove that $F(X)*F(Y)\cong F(X\cup Y)$. Deduce $F_m*F_n\cong F_{m+n}$, where $F_k$ is the free group of rank $k$. Compare with Zadatak 11.</p>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>Do not touch words. Show that $F(X)*F(Y)$, with the obvious map from $X\cup Y$, has the universal property of the free group on $X\cup Y$: a map $X\cup Y\to G$ gives two homomorphisms $F(X)\to G$ and $F(Y)\to G$, which glue.</p>
+</div></details>
+
+<div class="env thm" id="p15"><span class="lab">Problem 15 <em>a free product is large and has no centre</em><span class="lvl">••</span></span>
+<p>Let $A$ and $B$ be non-trivial groups.</p>
+<ol class="parts">
+<li>Prove that for $a\in A\setminus\{e\}$ and $b\in B\setminus\{e\}$ the element $ab\in A*B$ has infinite order. So $A*B$ is infinite even when $A$ and $B$ are finite.</li>
+<li>Prove that the centre of $A*B$ is trivial.</li>
+</ol>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>(a) What is the normal form of $(ab)^n$? (b) Let $z\ne e$ have normal form $g_1\cdots g_k$ with, say, $g_1\in A$. Pick $b\in B\setminus\{e\}$. Then $bz$ has length $k+1$ and first syllable $b$. Compare with $zb$ in the two cases $g_k\in A$ and $g_k\in B$.</p>
+</div></details>
+
+<p>How do you prove that two free products are <em>not</em> isomorphic? You need invariants. The cheapest one forgets everything non-commutative about a group and keeps what is left.</p>
+
+<div class="env defn" id="def-ab"><span class="lab">Definition <em>abelianization</em></span>
+<p>The <dfn>abelianization</dfn> of a group $G$ is the quotient $G^{\ab}=G/[G,G]$, with the quotient map $\pi_G\colon G\to G^{\ab}$.</p>
+</div>
+
+<div class="env thm" id="p16"><span class="lab">Problem 16 <em>abelianizing a free product</em><span class="lvl">•••</span></span>
+<ol class="parts">
+<li>Prove that $G^{\ab}$ is abelian and that every homomorphism from $G$ to an abelian group $C$ factors as $\bar f\circ\pi_G$ for exactly one homomorphism $\bar f\colon G^{\ab}\to C$.</li>
+<li>Prove that $(A*B)^{\ab}\cong A^{\ab}\times B^{\ab}$ for all groups $A$, $B$.</li>
+<li>Deduce that $\ZZ/2\ZZ*\ZZ/3\ZZ\not\cong\ZZ/2\ZZ*\ZZ/2\ZZ$, and that $(\ZZ/m\ZZ*\ZZ/n\ZZ)^{\ab}$ is cyclic exactly when $\gcd(m,n)=1$.</li>
+</ol>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>(b) By (a), a group $Q$ with a homomorphism $G\to Q$ is the abelianization of $G$ as soon as $Q$ is abelian and has the factoring property. For $G=A*B$ and $Q=A^{\ab}\times B^{\ab}$: a homomorphism $A*B\to C$ is a pair of homomorphisms $A\to C$, $B\to C$; these factor through $A^{\ab}$, $B^{\ab}$; and because $C$ is abelian a pair of homomorphisms $A^{\ab}\to C$, $B^{\ab}\to C$ is the same as one homomorphism from the direct product.</p>
+</div></details>
+
+<div class="env thm" id="p17"><span class="lab">Problem 17 <em>where the torsion lives</em><span class="lvl">•••</span></span>
+<ol class="parts">
+<li>Prove that every element of finite order in $A*B$ is conjugate to an element of $A$ or to an element of $B$.</li>
+<li>Deduce that a free product of torsion-free groups is torsion-free. This gives a second proof of Zadatak 1 for finitely generated free groups, by Zadatak 11.</li>
+<li>Prove that $\ZZ/6\ZZ*\ZZ/2\ZZ$ and $\ZZ/2\ZZ*\ZZ/3\ZZ*\ZZ/2\ZZ$ have isomorphic abelianizations but are not isomorphic. Zadatak 10 says the triple product needs no brackets.</li>
+</ol>
+</div>
+<details class="proof"><summary>Hint</summary><div class="body">
+<p>(a) Among all conjugates of $g$ choose one, $h=g_1\cdots g_k$, of smallest length. If $k\ge2$ and $g_1,g_k$ lay in the same factor, conjugating by $g_1$ would shorten $h$. So they lie in different factors, and then $h^n$ has length $nk$. Hence $k\le1$. (c) Apply (a) twice to bound the orders of elements in the triple product.</p>
+</div></details>
+</section>
+
+<section class="chap" id="nature" data-num="4" data-title="Free groups and free products in nature">
+<h2><span class="num">§4</span> Free groups and free products in nature</h2>
+<p class="intro">So far free groups were built from words. The last three problems find them among integer matrices, with one geometric trick, and then identify the group of Zadatak 12.</p>
+
+<p>The trick is called <em>ping-pong</em>. To show that a word $w$ in some transformations is not the identity, find two disjoint non-empty sets and check that the letters of $w$ throw one set into the other, back and forth. Then $w$ moves a whole set off itself, so $w\ne\mathrm{id}$. Problem 11(a) already used the underlying idea: let the group act on something and watch.</p>
+
+<div class="env thm" id="p18"><span class="lab">Problem 18 <em>a free group of matrices</em><span class="lvl">•••</span></span>
+<p>Let $A=\mat{1}{2}{0}{1}$ and $B=\mat{1}{0}{2}{1}$ in $\SL_2(\ZZ)$. Prove that $\gen{A,B}$ is free with basis $\{A,B\}$.</p>
+</div>
+<details class="proof sol"><summary>Solution sketch</summary><div class="body">
+<p>Let the matrices act on column vectors in $\RR^2$ and put $U=\{(x,y):|x|\gt|y|\}$, $V=\{(x,y):|x|\lt|y|\}$. These are disjoint and non-empty.</p>
+<ol class="steps">
+<li>For every integer $n$, negative ones included, $A^n=\mat{1}{2n}{0}{1}$: this is clear for $n\ge0$, and $A\inv=\mat{1}{-2}{0}{1}$ gives it for $n\lt0$. So $A^n(x,y)=(x+2ny,\,y)$ for all $n\in\ZZ$. Now let $n\neq0$, of either sign, and $|x|\lt|y|$. Since $|n|\ge1$, we get $|x+2ny|\ge 2|n||y|-|x|\ge2|y|-|x|\gt|y|$. So $A^n(V)\subseteq U$ for every $n\ne0$. In the same way $B^n=\mat{1}{0}{2n}{1}$ and $B^n(U)\subseteq V$ for every $n\neq0$.</li>
+<li>Let $w$ be a non-empty reduced word in the letters $A^{\pm1},B^{\pm1}$. Group equal neighbours into powers: $w=A^{n_1}B^{m_1}A^{n_2}\cdots$ or $w=B^{m_1}A^{n_1}\cdots$, with exponents that are non-zero integers of either sign. For example $A\inv A\inv BAB\inv=A^{-2}B^{1}A^{1}B^{-1}$. Because $w$ is reduced, $A$ never meets $A\inv$, so no exponent is $0$, and step 1 applies to every block. If $w$ starts and ends with a power of $A$, then reading from the right $w$ sends $V\to U\to V\to\cdots\to U$, so $w(V)\subseteq U$ and $w\neq I$.</li>
+<li>Any other $w$ is conjugate, by a suitable power of $A$, to a word of the type in step 2. If $w=B^{m}\cdots B^{l}$ take $AwA\inv$. If $w=B^{m}\cdots A^{n}$ take $A^{k}wA^{-k}$ with $k\neq0,n$. If $w=A^{n}\cdots B^{m}$ take $A^{k}wA^{-k}$ with $k\neq0,-n$. A conjugate of $I$ is $I$, so $w\ne I$.</li>
+</ol>
+<p>No non-empty reduced word in $A,B$ is the identity, so the homomorphism $F(a,b)\to\gen{A,B}$ given by the universal property is injective.</p>
+</div></details>
+
+<div class="env thm" id="p19"><span class="lab">Problem 19 <em>a free subgroup of a group generated by torsion</em><span class="lvl">••••</span></span>
+<p>Let $G=\pres{a,b}{a^2=e,\ b^3=e}\cong\ZZ/2\ZZ*\ZZ/3\ZZ$ (Zadatak 12) and put
+$$x=[a,b]=abab^2,\qquad y=[a,b\inv]=ab^2ab,\qquad K=\gen{x,y}.$$</p>
+<ol class="parts">
+<li>Prove that $K$ is normal in $G$, that $K=[G,G]$, and that $G/K\cong\ZZ/6\ZZ$. So $K$ has index 6.</li>
+<li>Prove that $K$ is free with basis $\{x,y\}$.</li>
+</ol>
+<p>So a group generated by an element of order 2 and an element of order 3 has a free subgroup of finite index.</p>
+</div>
+<details class="proof sol"><summary>Solution sketch</summary><div class="body">
+<p>Write $X=x\inv=bab^2a$ and $Y=y\inv=b^2aba$.</p>
+<p><strong>(a)</strong> Direct computation gives $axa=X$, $aya=Y$, $bxb\inv=babab=Xy$ and $byb\inv=bab^2a=X$. So conjugation by $a$ and by $b$ maps $K$ into $K$; since $a\inv=a$ and $b\inv=b^2$, the same holds for the inverses, and $K$ is normal. In $G/K$ the images of $a$ and $b$ commute, so $G/K$ is abelian of order at most 6, and $[G,G]\subseteq K$. Conversely $x,y$ are commutators, so $K\subseteq[G,G]$. By Problem 16, $G/[G,G]\cong\ZZ/2\ZZ\times\ZZ/3\ZZ\cong\ZZ/6\ZZ$.</p>
+<p><strong>(b)</strong> The four letters have normal forms with four syllables:
+$$x=a\cdot b\cdot a\cdot b^2,\quad y=a\cdot b^2\cdot a\cdot b,\quad X=b\cdot a\cdot b^2\cdot a,\quad Y=b^2\cdot a\cdot b\cdot a.$$
+Claim: if $w=g_1\cdots g_n$ is a reduced word in $x,y$ (each $g_i\in\{x,y,X,Y\}$, no letter next to its inverse), then the normal form of $w$ has length at least $n+3$ and ends with the last two syllables of $g_n$. Induct on $n$, multiplying $w'=g_1\cdots g_{n-1}$ by $g_n$:</p>
+<ol class="steps">
+<li>$g_{n-1},g_n\in\{x,y\}$ or $g_{n-1},g_n\in\{X,Y\}$: the last syllable of $w'$ and the first of $g_n$ lie in different factors. Nothing merges; the length grows by 4.</li>
+<li>$g_{n-1}\in\{x,y\}$, $g_n\in\{X,Y\}$: the allowed pairs are $xY$ and $yX$. The two $b$-syllables at the junction merge to $b^2b^2=b$, respectively $b\,b=b^2$, which is not $e$. The length grows by 3 and the last two syllables of $g_n$ survive.</li>
+<li>$g_{n-1}\in\{X,Y\}$, $g_n\in\{x,y\}$: the allowed pairs are $Xy$ and $Yx$. At the junction $a\,a=e$ disappears, then $b^2b^2=b$, respectively $b\,b=b^2$, merge without vanishing. The length grows by 1, and the result ends in $a\cdot b$, respectively $a\cdot b^2$: the last two syllables of $g_n$.</li>
+</ol>
+<p>The forbidden pairs $xX$, $yY$, $Xx$, $Yy$ are exactly those where the $b$-syllables would cancel. So every non-empty reduced word in $x,y$ has positive length in $G$, hence is not $e$.</p>
+</div></details>
+
+<p><strong>Motivation for the last problem.</strong> Zadatak 12 asks you to show that $\pres{a,b}{a^2,\ b^3}$ is $\ZZ/2\ZZ*\ZZ/3\ZZ$ and to find the order of $ab$. Written like that the group looks like a toy made up for an exercise. It is one of the most studied groups in mathematics. Integer matrices of determinant 1 act on the real line by fractional linear maps $z\mapsto\frac{\alpha z+\beta}{\gamma z+\delta}$; this action is behind continued fractions, lattices in the plane and modular forms. Two matrices give the same map exactly when they differ by sign, so the group that really acts is the following one.</p>
+
+<div class="env defn" id="def-psl"><span class="lab">Definition <em>modular group</em></span>
+<p>$\SL_2(\ZZ)$ is the group of $2\times2$ integer matrices of determinant 1. The <dfn>modular group</dfn> is the quotient $\PSL_2(\ZZ)=\SL_2(\ZZ)/\{\pm I\}$.</p>
+</div>
+
+<p>Problem 20 proves that the modular group <em>is</em> the group of Zadatak 12. The element $ab$ becomes the translation $z\mapsto z+1$, which makes its order obvious, and Problem 19 turns into a statement about matrices.</p>
+
+<div class="env thm main" id="p20"><span class="lab">Problem 20 <em>the modular group is</em> $\ZZ/2\ZZ*\ZZ/3\ZZ$<span class="lvl">••••</span></span>
+<p>Let $\Omega=\RR\setminus\QQ$ be the set of irrational numbers, and
+$$S=\mat{0}{-1}{1}{0},\qquad T=\mat{1}{1}{0}{1},\qquad U=ST=\mat{0}{-1}{1}{1}.$$
+Write $s,t,u$ for the images of $S,T,U$ in $\PSL_2(\ZZ)$.</p>
+<ol class="parts">
+<li>For $M=\mat{\alpha}{\beta}{\gamma}{\delta}\in\SL_2(\ZZ)$ and $z\in\Omega$ put $M\cdot z=\dfrac{\alpha z+\beta}{\gamma z+\delta}$. Prove that this is an action of $\SL_2(\ZZ)$ on $\Omega$ and that $M$ acts as the identity exactly when $M=\pm I$. So $\PSL_2(\ZZ)$ acts on $\Omega$ and only $e$ acts trivially.</li>
+<li>Prove that $S^2=U^3=-I$, so that $s^2=u^3=e$. Check that $s(z)=-1/z$, $u(z)=-1/(z+1)$, $u^2(z)=-1-1/z$ and $su=t$, where $t(z)=z+1$.</li>
+<li>Prove that $\SL_2(\ZZ)=\gen{S,T}$. Deduce $\PSL_2(\ZZ)=\gen{s,u}$.</li>
+<li>Let $P$ and $N$ be the sets of positive and negative irrationals. Prove that $s(P)\subseteq N$, $s(N)\subseteq P$, and that $u(P)$ and $u^2(P)$ are <em>proper</em> subsets of $N$.</li>
+<li>Prove that $a\mapsto s$, $b\mapsto u$ defines an isomorphism $\pres{a,b}{a^2=e,\ b^3=e}\to\PSL_2(\ZZ)$. Hence $\PSL_2(\ZZ)\cong\ZZ/2\ZZ*\ZZ/3\ZZ$.</li>
+<li>Collect the payoff: find the order of $ab$ in Zadatak 12 with no computation, and prove that the commutator subgroup of $\PSL_2(\ZZ)$ has index 6 and is free on the images of $\mat{2}{1}{1}{1}$ and $\mat{1}{1}{1}{2}$.</li>
+</ol>
+</div>
+<details class="proof sol"><summary>Solution sketch</summary><div class="body">
+<p><strong>(a)</strong> If $z$ is irrational and $(\gamma,\delta)\neq(0,0)$ are integers then $\gamma z+\delta\ne0$, so $M\cdot z$ is defined. A direct computation gives $(MM')\cdot z=M\cdot(M'\cdot z)$; in particular $M\inv\cdot(M\cdot z)=z$, so $M\cdot z$ cannot be rational. If $M\cdot z=z$ for all $z\in\Omega$ then $\gamma z^2+(\delta-\alpha)z-\beta=0$ for infinitely many $z$, so $\gamma=\beta=0$ and $\alpha=\delta$; with $\alpha\delta=1$ this gives $M=\pm I$.</p>
+<p><strong>(b)</strong> $S^2=-I$ is immediate. $U^2=\mat{-1}{-1}{1}{0}$ and $U^3=U^2U=-I$. The formulas for $s,u,u^2$ are read off the matrices, and $SU=S^2T=-T$ gives $su=t$.</p>
+<p><strong>(c)</strong> Euclid's algorithm on the first column. Write $(\alpha,\gamma)$ for the first column of $M$. Left multiplication by $T^n$ replaces it by $(\alpha+n\gamma,\,\gamma)$, and left multiplication by $S$ replaces it by $(-\gamma,\,\alpha)$. With these moves reduce the first column of $M$ to $(\pm1,0)$. A matrix in $\SL_2(\ZZ)$ with that first column is $\pm T^m$, and $-I=S^2$. So $M\in\gen{S,T}$. Finally $t=su$.</p>
+<p><strong>(d)</strong> $s(z)=-1/z$ changes the sign. For $z\gt0$: $u(z)=-1/(z+1)\in(-1,0)$ and $u^2(z)=-1-1/z\lt-1$. So $u(P)$ misses the negative irrationals below $-1$, and $u^2(P)$ misses those above $-1$.</p>
+<p><strong>(e)</strong> By (b) and von Dyck the homomorphism $\varphi$ exists; by (c) it is surjective. For injectivity let $g\neq e$ with normal form in $\gen{a}*\gen{b}$; its syllables alternate between $a$ and $b^{\pm1}$. Play ping-pong with $P$ and $N$, reading from the right:</p>
+<ol class="steps">
+<li>$g=a\cdots a$ (including $g=a$): $\varphi(g)$ sends $N\to P\to N\to\cdots\to P$. So $\varphi(g)(N)\subseteq P$ and $\varphi(g)\neq e$.</li>
+<li>$g=b^{\varepsilon}\cdots b^{\delta}$: $\varphi(g)(P)\subseteq N$, so $\varphi(g)\ne e$.</li>
+<li>$g=b^{\varepsilon}\cdots a$: $\varphi(g)(N)\subseteq u^{\varepsilon}(P)$, a proper subset of $N$ by (d). The identity maps $N$ onto $N$, so $\varphi(g)\neq e$.</li>
+<li>$g=a\cdots b^{\varepsilon}$: then $g\inv$ is of the previous type.</li>
+</ol>
+<p>Only step 3 needs "proper". This is why $\ZZ/2\ZZ*\ZZ/3\ZZ$ can be handled with two sets, although the first factor has only two elements.</p>
+<p><strong>(f)</strong> $\varphi(ab)=su=t$ is the translation $z\mapsto z+1$, and $t^n(z)=z+n\neq z$ for $n\ne0$. So $ab$ has infinite order. By Problem 19 the commutator subgroup is free on $\varphi(x)$, $\varphi(y)$ and has index 6. Using $U\inv=-U^2$ one finds $SU\inv=\mat{1}{0}{1}{1}$, so
+$$\varphi(x)=(su)(su\inv)=\mat{1}{1}{0}{1}\mat{1}{0}{1}{1}=\mat{2}{1}{1}{1},\qquad \varphi(y)=(su\inv)(su)=\mat{1}{0}{1}{1}\mat{1}{1}{0}{1}=\mat{1}{1}{1}{2}$$
+up to sign.</p>
+</div></details>
+
+<div class="env rem"><span class="lab">Remark <em>back to Problem 13</em></span>
+<p>Under the isomorphism of Problem 20 the relation $(ab)^n=e$ reads $t^n=e$: the translation by $n$ is declared trivial. For $n\le5$ one can show that this amounts to reducing matrices modulo $n$, and $\PSL_2(\ZZ/n\ZZ)$ is $S_3$, $A_4$, $S_4$, $A_5$ for $n=2,3,4,5$. That is the list in the remark after Problem 13.</p>
+</div>
+</section>
+
+<footer>
+<p>Problems follow the homework sheet "Slobodne grupe, prezentacije grupa i slobodni produkti" and Hungerford, <em>Algebra</em>, I.9. Hints are deliberately incomplete. The three solution sketches give every idea but leave routine matrix and word computations to you.</p>
+</footer>
+</main>
+</div>
+<script>
+(function(){
+  var secs=document.querySelectorAll('section.chap');
+  var lists=[document.getElementById('toc-list'),document.getElementById('toc-mobile-list')];
+  secs.forEach(function(s){
+    lists.forEach(function(l){
+      var li=document.createElement('li'),a=document.createElement('a');
+      a.href='#'+s.id;
+      var n=document.createElement('span');n.className='n';n.textContent='§'+s.dataset.num;
+      a.appendChild(n);a.appendChild(document.createTextNode(s.dataset.title));
+      li.appendChild(a);l.appendChild(li);
+    });
+  });
+  var mob=document.querySelector('details.toc-mobile');
+  mob.addEventListener('click',function(e){if(e.target.closest('a'))mob.open=false;});
+  document.querySelectorAll('.toc-btns button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var o=b.dataset.open==='1';
+      document.querySelectorAll('details.proof').forEach(function(d){d.open=o;});
+    });
+  });
+})();
+</script>
+</body>
+</html>
